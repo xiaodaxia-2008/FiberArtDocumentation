@@ -1,3 +1,10 @@
+## v0.25.4 (2026.12.2)
+
+- Preserve the original hierarchy, colors, appearance, and meaningful names when importing CAD models and assemblies, reducing model structure mismatches.
+- Simulation playback and post-processor export consistently use the currently selected simulation group for reliable switching and export.
+- Refined the simulation control panel layout and icon colors, clearly showing the active simulation group and joint controls.
+- Provide clearer error diagnostics when checking for updates fails, making network or environment troubleshooting easier.
+
 ## v0.25.3 (2026.11.26)
 
 - Browse, install, and use compatible online post-processors from the simulation panel. You can also install local scripts.

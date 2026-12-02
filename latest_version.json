@@ -1,14 +1,14 @@
 {
   "beta": {
-    "version": "0.25.3",
+    "version": "0.25.4",
     "minimum_supported_version": "0.14.0",
-    "download_url_zenlicense": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.3/FiberArt-0.25.3-Windows-AMD64-zenlicense.exe",
-    "download_url_sentinel": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.3/FiberArt-0.25.3-Windows-AMD64-sentinel.exe"
+    "download_url_zenlicense": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.4/FiberArt-0.25.4-Windows-AMD64-zenlicense.exe",
+    "download_url_sentinel": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.4/FiberArt-0.25.4-Windows-AMD64-sentinel.exe"
   },
   "stable": {
-    "version": "0.25.3",
+    "version": "0.25.4",
     "minimum_supported_version": "0.14.0",
-    "download_url_zenlicense": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.3/FiberArt-0.25.3-Windows-AMD64-zenlicense.exe",
-    "download_url_sentinel": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.3/FiberArt-0.25.3-Windows-AMD64-sentinel.exe"
+    "download_url_zenlicense": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.4/FiberArt-0.25.4-Windows-AMD64-zenlicense.exe",
+    "download_url_sentinel": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.4/FiberArt-0.25.4-Windows-AMD64-sentinel.exe"
   }
 }

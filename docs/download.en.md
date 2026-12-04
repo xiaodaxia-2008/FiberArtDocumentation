@@ -11,6 +11,9 @@ comments: false
 
 Choose the version that suits you: the **stable release** is fully tested and recommended for daily use; the **beta release** includes the latest features but may be unstable.
 
+!!! note "Upgrade notice for software-licensed users"
+    Starting with v0.25.5, software licensing uses the new license hub and device ID binding. If you experience an authorization failure after upgrading from an older version, please go directly to the [Zen License Hub FiberArt Application](https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt) page and follow the v2.0.0 tool instructions to re-apply (re-sign your license), see [License Application](trial/index.en.md), or contact [fiberart@myshawn.com](mailto:fiberart@myshawn.com).
+
 <p class="fa-status" id="fa-status">Fetching latest version info...</p>
 
 <div class="grid cards" markdown>

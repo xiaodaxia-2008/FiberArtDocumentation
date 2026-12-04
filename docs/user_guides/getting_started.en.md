@@ -2,7 +2,10 @@
 
 ## Apply for a Software License
 
-Run the license application tool on the Windows computer where FiberArt will be used. After approval, the software-licensed edition downloads a certificate bound to that computer at startup. See [License Application](../trial/index.md).
+On the Windows computer where FiberArt will be used, open the [Zen License Hub FiberArt Application](https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt) page, download and run the v2.0.0 license application tool, and upload the generated `device-request.json` file. After approval, the software-licensed edition downloads a certificate bound to that computer at startup when connected to the internet. See [License Application](../trial/index.en.md).
+
+!!! note "Re-applying after upgrading from older versions"
+    Because v0.25.5 updated the license server and device ID binding, if authorization fails after upgrading from an earlier release, please go directly to the [Zen License Hub FiberArt Application](https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt) page to re-apply using the v2.0.0 tool, or contact [fiberart@myshawn.com](mailto:fiberart@myshawn.com).
 
 ## Software Interface Basic Operations
 

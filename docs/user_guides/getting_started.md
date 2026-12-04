@@ -2,7 +2,10 @@
 
 ## 申请非加密狗授权
 
-在将运行 FiberArt 的 Windows 电脑上运行授权申请工具。审批通过后，非加密狗版本启动时会下载绑定到该电脑的授权证书。参见[授权申请](../trial/index.md)。
+在将运行 FiberArt 的 Windows 电脑上前往 [Zen License Hub 授权申请页](https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt) 下载并运行 v2.0.0 授权申请工具，上传生成的 `device-request.json` 并提交申请。审批通过后，非加密狗版本联网启动时会自动获取绑定到该电脑的授权证书。参见[授权申请](../trial/index.md)。
+
+!!! note "旧版升级重签"
+    由于 v0.25.5 更新了授权服务地址与设备 ID 识别机制，若从旧版本升级后提示授权失败，请直接前往 [Zen License Hub 授权申请页](https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt) 使用 v2.0.0 工具重新提交申请以获取新证书，或联系支持邮箱 [fiberart@myshawn.com](mailto:fiberart@myshawn.com)。
 
 ## 软件界面基础操作
 

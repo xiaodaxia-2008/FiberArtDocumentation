@@ -1,15 +1,15 @@
 {
   "beta": {
-    "version": "0.25.4",
+    "version": "0.25.5",
     "minimum_supported_version": "0.14.0",
-    "download_url_zenlicense": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.4/FiberArt-0.25.4-Windows-AMD64-zenlicense.exe",
-    "download_url_sentinel": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.4/FiberArt-0.25.4-Windows-AMD64-sentinel.exe"
+    "download_url_zenlicense": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.5/FiberArt-0.25.5-Windows-AMD64-zenlicense.exe",
+    "download_url_sentinel": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.5/FiberArt-0.25.5-Windows-AMD64-sentinel.exe"
   },
   "stable": {
-    "version": "0.25.4",
+    "version": "0.25.5",
     "minimum_supported_version": "0.14.0",
-    "download_url_zenlicense": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.4/FiberArt-0.25.4-Windows-AMD64-zenlicense.exe",
-    "download_url_sentinel": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.4/FiberArt-0.25.4-Windows-AMD64-sentinel.exe"
+    "download_url_zenlicense": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.5/FiberArt-0.25.5-Windows-AMD64-zenlicense.exe",
+    "download_url_sentinel": "https://github.com/xiaodaxia-2008/FiberArtData/releases/download/installer-v0.25.5/FiberArt-0.25.5-Windows-AMD64-sentinel.exe"
   },
   "note": "我们最近重构了授权证书认证部分，如果升级到新版本后遇到授权失败的问题，请您访问我们的<a href=\"https://fiberart.myshawn.com/trial\">官网</a>重新申请授权！"
 }

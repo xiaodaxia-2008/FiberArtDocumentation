@@ -2,15 +2,20 @@
 
 FiberArt uses templates to convert trajectories into machine programs. Post-processors are normally selected from the Simulation/PostProcess panel. After generation, verify frames, poses, speeds, and I/O commands in the target controller or an offline simulation environment.
 
-## Shipped Templates
+## Built-in and Online Templates
 
-The current release includes these commonly used templates:
+The installer ships with the following built-in templates ready for offline use (optional online versions with the same names are also available in the catalog):
+
+- `CNC`: generates CNC programs with feed-axis output;
+- `ToJson`: exports trajectories as JSON data for debugging and data exchange.
+
+Additional templates can be installed via **Browse Online** in the simulation panel:
 
 - `KukaKRLLW`: the Layway KUKA KRL post-processor, with layer, line, and generation-progress tracking;
-- `KukaKRLXR` and `KukaKRLFS` generate KUKA KRL output;
+- `KukaKRLXR` and `KukaKRLFS`: generate KUKA KRL output;
 - `KukaCNC`: KUKA CNC output template;
-- `CNC`, `XDCNC`, and `XDAxisCNC` generate CNC programs with feed-axis output;
-- `ToJson` and `ToPoses`: export trajectories as JSON or pose data for debugging and data exchange.
+- `XDCNC` and `XDAxisCNC`: generate CNC programs with feed-axis output;
+- `ToPoses`: exports trajectories as pose data for debugging and data exchange.
 
 ## CNC Feed Axis
 

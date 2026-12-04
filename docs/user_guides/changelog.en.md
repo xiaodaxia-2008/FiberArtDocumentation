@@ -1,3 +1,10 @@
+## v0.25.5 (2026.12.4)
+
+- Upgraded license verification and device identification for improved authorization stability. Existing software-licensed certificates may stop working after upgrading and require re-signing; apply directly at the new license hub ([https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt](https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt)) using the v2.0.0 tool as instructed on the page, or contact [fiberart@myshawn.com](mailto:fiberart@myshawn.com).
+- Filament winding simulation progressively draws dynamic boundary lines and (enabled by default, independently toggleable) tow strip meshes during playback, restores each winding node's original static display settings when playback finishes or stops, and protects active winding nodes from being hidden by trajectory selection changes or connected across node transitions.
+- The update-check dialog now displays optional release notes and notices provided with the version metadata.
+- Fixed default color serialization issues on some scene nodes and preserved compatibility when loading legacy color formats from older scene files.
+
 ## v0.25.4 (2026.12.2)
 
 - Preserve the original hierarchy, colors, appearance, and meaningful names when importing CAD models and assemblies, reducing model structure mismatches.

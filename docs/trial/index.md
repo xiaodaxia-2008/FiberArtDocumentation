@@ -10,12 +10,10 @@ hide:
 
 # FiberArt 申请授权 { .center }
 
-1. 前往 [Zen License Hub 授权申请页](https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt)，按页面指引填写并提交申请信息。
-2. 获取下载口令，以下两种方式任选其一：
-    - 加入 FiberArt 软件 QQ 交流群：[959826007](https://qm.qq.com/q/4qmMJzRYt2)，在群内获取下载口令；
-    - 等待我们发送的邮件，邮件中会包含**下载链接**和**下载口令**（发送至您申请时填写的邮箱）。
-    获取口令后，前往[下载最新版 FiberArt](../download.md) 下载安装包。
-3. 授权申请通过后，软件联网启动时会自动获取授权证书；如长时间未通过或有其他问题，请发送邮件至 [fiberart@myshawn.com](mailto:fiberart@myshawn.com) 或[联系我们](../contact.md)。
+1. 前往 [Zen License Hub 授权申请页](https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt)，按页面指引填写并提交授权申请。
+2. 申请通过后，我们会向您填写的邮箱发送一封邮件，邮件中包含**下载链接**和**下载口令**。
+3. 将软件下载到电脑后，按安装向导完成安装。安装完成后保持电脑联网，软件启动时会自动获取已获批的授权。
+4. 如果长时间没有收到回复，或遇到其他问题，请发送邮件至 [fiberart@myshawn.com](mailto:fiberart@myshawn.com) 或[联系我们](../contact.md)。
 
 ---
 

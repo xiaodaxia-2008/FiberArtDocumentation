@@ -11,9 +11,6 @@ comments: false
 
 请选择适合您的版本：**稳定版**经过完整测试，适合日常使用；**测试版**包含最新功能，可能尚不稳定。
 
-!!! note "旧版非加密狗授权用户升级提示"
-    自 v0.25.5 起，非加密狗授权服务已迁移至新授权中心并采用设备 ID 绑定机制。如果从旧版本升级后遇到授权失败，请直接前往 [Zen License Hub 授权申请页](https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt) 按页面指引使用 v2.0.0 工具重新提交申请（重签证书），详情参见[授权申请](trial/index.md)或联系 [fiberart@myshawn.com](mailto:fiberart@myshawn.com)。
-
 <p class="fa-status" id="fa-status">正在获取最新版本信息...</p>
 
 <div class="grid cards" markdown>

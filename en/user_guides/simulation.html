@@ -1674,7 +1674,7 @@
 <li><strong>Max</strong>: set the speed to 2000%;</li>
 <li>The playback button changes between <strong>Start simulation</strong>, <strong>Pause simulation</strong>, and <strong>Resume simulation</strong>. A separate <strong>Stop simulation</strong> button ends playback. The progress bar shows simulation progress.</li>
 </ul>
-<p>Click <strong>Start simulation</strong> to calculate the trajectories using your devices and kinematics settings and then play them back. The log records calculation, playback start, pause, resume, completion, or stop. If playback fails to start, check the log for configuration or solver errors.</p>
+<p>Click <strong>Start simulation</strong> to calculate the trajectories using your devices and kinematics settings and then play them back. During multi-trajectory playback, visibility protection applies specifically to winding nodes in active playback display mode (and their protected subtrees), preserving their progressive display without being hidden by trajectory selection changes or mutating their persistent visibility properties; ordinary trajectories still follow selection and playback visibility changes. On normal completion, a final ordinary trajectory is shown, whereas a final winding node restores its persistent static display settings. The log records calculation, playback start, pause, resume, completion, or stop. If playback fails to start, check the log for configuration or solver errors.</p>
 <h3 id="post-processing-and-export">Post-processing and Export</h3>
 <p>The export area on the same tab contains:</p>
 <ul>

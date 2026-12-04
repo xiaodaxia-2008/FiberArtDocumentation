@@ -1642,10 +1642,11 @@
 <p>The generated winding ply node (e.g. <code>WindingPly 10°</code>) is a trajectory node and can be used directly in simulation and post-processing.</p>
 <p>Winding ply node properties (edited in the node property panel):</p>
 <ul>
-<li>Show Tow Strip Mesh: Shows the tow strip mesh.</li>
-<li>Show Tow Boundary Lines: Shows the boundary lines of the wound tows.</li>
-<li>Show Simulation Strip Mesh: Shows the strip mesh during simulation.</li>
+<li>Show Tow Strip Mesh: Shows the static tow strip mesh (off by default).</li>
+<li>Show Tow Boundary Lines: Shows the static boundary lines of the wound tows (off by default).</li>
+<li>Show Simulation Strip Mesh: Progressively draws the dynamic strip mesh along the motion during simulation (enabled by default; can be toggled off independently).</li>
 </ul>
+<p>During simulation playback, the static strip mesh and static boundary lines are automatically hidden. Dynamic boundary lines are drawn independently along the playback progress, while the dynamic strip mesh is controlled by <strong>Show Simulation Strip Mesh</strong>. When simulation finishes or stops, each winding node's original static display settings are restored. When simulating multiple winding ply nodes in sequence, active winding nodes (and their protected subtrees) preserve their progressive playback display without being hidden by trajectory changes or drawing connecting segments across trajectory transitions.</p>
 <p>The pose of each point along the path is computed on the mandrel surface by the winding algorithm. Double-click the node to inspect its path and poses.</p>
 
 

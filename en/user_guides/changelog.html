@@ -92,7 +92,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#v0254-2026122" class="md-skip">
+        <a href="#v0255-2026124" class="md-skip">
           Skip to content
         </a>
       
@@ -1301,6 +1301,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#v0255-2026124" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.25.5 (2026.12.4)
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#v0254-2026122" class="md-nav__link">
@@ -2674,6 +2685,13 @@
 
   <h1>Changelog</h1>
 
+<h2 id="v0255-2026124">v0.25.5 (2026.12.4)</h2>
+<ul>
+<li>Upgraded license verification and device identification for improved authorization stability. Existing software-licensed certificates may stop working after upgrading and require re-signing; apply directly at the new license hub (<a href="https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt">https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt</a>) using the v2.0.0 tool as instructed on the page, or contact <a href="mailto:fiberart@myshawn.com">fiberart@myshawn.com</a>.</li>
+<li>Filament winding simulation progressively draws dynamic boundary lines and (enabled by default, independently toggleable) tow strip meshes during playback, restores each winding node's original static display settings when playback finishes or stops, and protects active winding nodes from being hidden by trajectory selection changes or connected across node transitions.</li>
+<li>The update-check dialog now displays optional release notes and notices provided with the version metadata.</li>
+<li>Fixed default color serialization issues on some scene nodes and preserved compatibility when loading legacy color formats from older scene files.</li>
+</ul>
 <h2 id="v0254-2026122">v0.25.4 (2026.12.2)</h2>
 <ul>
 <li>Preserve the original hierarchy, colors, appearance, and meaningful names when importing CAD models and assemblies, reducing model structure mismatches.</li>

@@ -1197,10 +1197,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#已提供的模板" class="md-nav__link">
+  <a href="#内置与在线模板" class="md-nav__link">
     <span class="md-ellipsis">
       
-        已提供的模板
+        内置与在线模板
       
     </span>
   </a>
@@ -1404,10 +1404,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#已提供的模板" class="md-nav__link">
+  <a href="#内置与在线模板" class="md-nav__link">
     <span class="md-ellipsis">
       
-        已提供的模板
+        内置与在线模板
       
     </span>
   </a>
@@ -1455,14 +1455,19 @@
 
 <h1 id="后处理定制">后处理定制</h1>
 <p>FiberArt 使用模板将轨迹点转换为设备程序。后处理器通常从仿真/后处理面板中选择，生成结果后应在目标控制器或仿真环境中再次检查坐标系、姿态、速度和 I/O 指令。</p>
-<h2 id="已提供的模板">已提供的模板</h2>
-<p>当前版本包含以下常用模板：</p>
+<h2 id="内置与在线模板">内置与在线模板</h2>
+<p>安装包默认内置以下模板（无需联网即可使用；在线目录中也提供同名可选版本）：</p>
+<ul>
+<li><code>CNC</code>：含重送轴输出的 CNC 模板；</li>
+<li><code>ToJson</code>：将轨迹导出为 JSON 数据，便于调试和与其他程序交换。</li>
+</ul>
+<p>以下常用模板可通过仿真面板中的 <strong>在线浏览</strong> 按需安装：</p>
 <ul>
 <li><code>KukaKRLLW</code>：Layway KUKA KRL 后处理器，支持按层号、线号和生成进度组织输出；</li>
 <li><code>KukaKRLXR</code>、<code>KukaKRLFS</code>：KUKA KRL 输出模板；</li>
 <li><code>KukaCNC</code>：KUKA CNC 输出模板；</li>
-<li><code>CNC</code>、<code>XDCNC</code>、<code>XDAxisCNC</code>：含重送轴输出的 CNC 模板；</li>
-<li><code>ToJson</code>、<code>ToPoses</code>：将轨迹导出为 JSON 或位姿数据，便于调试和与其他程序交换。</li>
+<li><code>XDCNC</code>、<code>XDAxisCNC</code>：含重送轴输出的 CNC 模板；</li>
+<li><code>ToPoses</code>：将轨迹导出为位姿数据，便于调试和与其他程序交换。</li>
 </ul>
 <h2 id="cnc-重送轴">CNC 重送轴</h2>
 <p>航点的 <code>registers.feed_position</code> 以米记录每道丝路的累计送丝指令位置。有通道处于重送时，它按 TCP 路径增量乘以重送速度比例累加，重送空闲时保持。<code>CNC</code> 将它转换为毫米并输出到 <code>E2</code>，<code>XDCNC</code> 和 <code>XDAxisCNC</code> 输出到 <code>W</code>。这些模板在每道丝路的起点输出 <code>G92</code>，将当前物理位置设为新坐标零点。</p>

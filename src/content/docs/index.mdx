@@ -1,0 +1,184 @@
+---
+title: 自动铺丝一站式软件解决方案
+description: FiberArt 是国产自主开发的自动铺丝（AFP）与纤维缠绕轨迹规划、多轴运动仿真及数控程序输出软件，适配机器人、龙门与卧式铺丝设备。
+template: splash
+---
+
+<div class="fa-home not-content">
+  <div class="fa-home-bg">
+    <div class="fa-container">
+      <section class="fa-hero">
+        <div class="fa-hero-copy">
+          <h1><span>自动铺丝</span>一站式<br />软件解决方案</h1>
+          <p class="fa-hero-pillars">轨迹规划 <i>|</i> 运动仿真 <i>|</i> 后处理</p>
+          <p class="fa-hero-lead">FiberArt 是国产自主开发的自动铺丝（AFP）与纤维缠绕轨迹规划及仿真软件。从通用 CAD 模型到多轴设备程序，在一个工程流中完成规划、验证与交付。</p>
+          <div class="fa-hero-actions">
+            <a class="fa-button fa-button-primary" href="/trial/">申请 30 天试用 <span aria-hidden="true">↗</span></a>
+            <a class="fa-button fa-button-quiet" href="/user_guides/">浏览用户手册 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="fa-hero-tags">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> 全栈自研</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> 支持自动铺丝 / 纤维缠绕（复杂曲面、回转零件等）</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> 适配机器人 / 龙门等各类运动机构</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> 开放插件与后处理</span>
+          </div>
+        </div>
+
+        <div class="fa-app-frame">
+          <div class="fa-app-bar">
+            <div class="fa-app-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="fa-app-tabs" role="tablist" aria-label="视图切换">
+              <button type="button" class="fa-app-tab is-active" data-fa-tab="plan" role="tab" aria-selected="true">轨迹规划</button>
+              <button type="button" class="fa-app-tab" data-fa-tab="sim" role="tab" aria-selected="false">运动仿真</button>
+            </div>
+            <span class="fa-app-status">AFP ENGINE</span>
+          </div>
+          <div class="fa-app-viewport">
+            <video class="is-active" src="/assets/fiberart_plan_spar_demo.webm" autoplay muted playsinline preload="metadata" aria-label="FiberArt 自动铺丝轨迹规划界面，展示 C 型梁零件的铺放路径" data-fa-panel="plan"></video>
+            <video src="/assets/fiberart_simulation_spar_demo.webm" muted playsinline preload="auto" aria-label="FiberArt 中 C 型梁零件自动铺丝过程的运动仿真画面" data-fa-panel="sim" aria-hidden="true"></video>
+          </div>
+          <div class="fa-app-footer">
+            <span id="fa-preview-caption">C 型梁零件铺层规划 · 铺丝路径与丝束覆盖预览</span>
+            <span>STEP / IGES → G-Code / KRL</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="fa-specs-bar" aria-label="核心技术规格">
+        <div class="fa-spec-item">
+          <strong>STEP / IGES</strong>
+          <span>通用 CAD 曲面直读，无需绑定特定商业 CAD</span>
+        </div>
+        <div class="fa-spec-item">
+          <strong>6+ 轴联动</strong>
+          <span>机器人、龙门、直线导轨与变位机协同求解</span>
+        </div>
+        <div class="fa-spec-item">
+          <strong>G-Code / KRL</strong>
+          <span>内置主流设备模板，支持按产线工艺定制后处理</span>
+        </div>
+        <div class="fa-spec-item">
+          <strong>Python SDK</strong>
+          <span>开放插件接口与 JSON 中间格式，便于二次开发</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="fa-container">
+    <section class="fa-section" aria-label="主要功能详解">
+      <div class="fa-section-head">
+        <div>
+          <span class="fa-section-kicker">Core Features</span>
+          <h2>核心功能详解</h2>
+        </div>
+        <p>覆盖从曲面铺层设计、工艺质量校核到多轴仿真与数控代码交付的全流程核心能力。</p>
+      </div>
+
+      <div class="fa-feature-rows">
+        <article class="fa-feature-row">
+          <div class="fa-feature-copy">
+            <span class="fa-feature-num">01 / 轨迹规划</span>
+            <h3>复杂曲面与回转体铺丝规划</h3>
+            <p>支持直接导入 STEP/IGES 通用 CAD 曲面，针对平板、C 型梁、开孔曲面及回转零件生成高质量铺放路径。</p>
+            <ul class="fa-feature-bullets">
+              <li>提供固定角度、测地线、变角度与纤维缠绕等多种规划策略</li>
+              <li>支持回转零件 Course 复制与相邻铺层安全包络连接路径计算</li>
+              <li>支持单根丝束交互式微调、重剪边界与外部 JSON 铺层导入</li>
+            </ul>
+            <a class="fa-text-link" href="/user_guides/ply_planner/">查看铺层规划器文档 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="fa-feature-media" data-fa-playlist>
+            <video class="is-active" src="/assets/fiberart_plan_spar_demo.webm" autoplay muted playsinline preload="metadata" aria-label="FiberArt C 型梁自动铺丝轨迹规划演示" data-fa-slide></video>
+            <video src="/assets/fiberart_plan_revolution_demo.webm" muted playsinline preload="auto" aria-label="FiberArt 回转体自动铺丝轨迹规划演示" data-fa-slide aria-hidden="true"></video>
+            <div class="fa-playlist-bar" aria-label="切换轨迹规划演示">
+              <button type="button" class="fa-playlist-btn is-active" data-fa-slide-btn aria-pressed="true">C 型梁规划</button>
+              <button type="button" class="fa-playlist-btn" data-fa-slide-btn aria-pressed="false">回转体规划</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="fa-feature-row is-reversed">
+          <div class="fa-feature-copy">
+            <span class="fa-feature-num">02 / 运动仿真</span>
+            <h3>多轴设备联动与动态仿真</h3>
+            <p>将工业机器人、直线导轨、变位机与铺丝头装配在同一虚拟工作站中，提前验证实际可达性与运动稳定性。</p>
+            <ul class="fa-feature-bullets">
+              <li>多轴逆运动学求解，实时检测关节超限与奇异点风险</li>
+              <li>支持随仿真进度动态绘制纤维带状网格与边界轨迹</li>
+              <li>提供设备与工装碰撞干涉检查，降低现场试铺风险</li>
+            </ul>
+            <a class="fa-text-link" href="/user_guides/simulation/">查看仿真验证手册 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="fa-feature-media" data-fa-playlist>
+            <video class="is-active" src="/assets/fiberart_simulation_spar_demo.webm" autoplay muted playsinline preload="metadata" aria-label="FiberArt 机器人自动铺丝运动仿真演示" data-fa-slide></video>
+            <video src="/assets/fiberart_simulation_machine_demo.webm" muted playsinline preload="auto" aria-label="FiberArt 卧式机床自动铺丝运动仿真演示" data-fa-slide aria-hidden="true"></video>
+            <video src="/assets/fiberart_simulation_gantry_demo.webm" muted playsinline preload="auto" aria-label="FiberArt 龙门机床自动铺丝运动仿真演示" data-fa-slide aria-hidden="true"></video>
+            <video src="/assets/fiberart_simulation_gantry_robot_demo.webm" muted playsinline preload="auto" aria-label="FiberArt 三轴龙门加六轴机器人自动铺丝仿真演示" data-fa-slide aria-hidden="true"></video>
+            <div class="fa-playlist-bar" aria-label="切换运动仿真演示">
+              <button type="button" class="fa-playlist-btn is-active" data-fa-slide-btn aria-pressed="true">机器人</button>
+              <button type="button" class="fa-playlist-btn" data-fa-slide-btn aria-pressed="false">卧式机床</button>
+              <button type="button" class="fa-playlist-btn" data-fa-slide-btn aria-pressed="false">龙门机床</button>
+              <button type="button" class="fa-playlist-btn" data-fa-slide-btn aria-pressed="false">龙门机器人</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="fa-feature-row">
+          <div class="fa-feature-copy">
+            <span class="fa-feature-num">03 / 工艺分析</span>
+            <h3>覆盖率、转向半径与角度校核</h3>
+            <p>在路径生成后即时评估复合材料铺放工艺质量，帮助工程师在交付前快速定位缺陷区域并完成局部修正。</p>
+            <ul class="fa-feature-bullets">
+              <li>丝束间隙（Gap）与重叠（Overlap）覆盖率可视化分析</li>
+              <li>最小转向半径与实际铺放纤维角度偏差检测</li>
+              <li>支持铺层属性精细配置及通用 JSON/场景文件导出</li>
+            </ul>
+            <a class="fa-text-link" href="/user_guides/plan_parameters/">查看规划参数与分析说明 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="fa-feature-media" data-fa-playlist>
+            <video class="is-active" src="/assets/fiberart_analysis_steering_demo.webm" autoplay muted playsinline preload="metadata" aria-label="FiberArt 转向半径分析演示" data-fa-slide></video>
+            <video src="/assets/fiberart_analysis_angle_demo.webm" muted playsinline preload="auto" aria-label="FiberArt 铺放角度分析演示" data-fa-slide aria-hidden="true"></video>
+            <div class="fa-playlist-bar" aria-label="切换工艺分析演示">
+              <button type="button" class="fa-playlist-btn is-active" data-fa-slide-btn aria-pressed="true">转向半径</button>
+              <button type="button" class="fa-playlist-btn" data-fa-slide-btn aria-pressed="false">铺放角度</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="fa-feature-row is-reversed">
+          <div class="fa-feature-copy">
+            <span class="fa-feature-num">04 / 后处理与集成</span>
+            <h3>数控程序输出与开放扩展</h3>
+            <p>面向真实产线控制器输出标准程序，并支持从设备建模、位姿标定到脚本与插件的全链路定制。</p>
+            <ul class="fa-feature-bullets">
+              <li>输出西门子 G 代码、库卡 KRL 等格式，支持自定义后处理模板</li>
+              <li>内置工件坐标系注册、TCP 标定与变位机 Lua 脚本驱动</li>
+              <li>提供 Python SDK 与 Qt 面板扩展接口，适配自研设备与工艺</li>
+            </ul>
+            <a class="fa-text-link" href="/advanced/post_process/">查看后处理与设备集成指南 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="fa-feature-media">
+            <video src="/assets/fiberart_postprocess_krl_demo.webm" autoplay loop muted playsinline preload="metadata" aria-label="FiberArt 导出 KRL 与 G 代码演示"></video>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="fa-bottom-cta">
+      <div>
+        <span class="fa-section-kicker">Get Started</span>
+        <h2>用真实零件，验证您的铺放方案</h2>
+        <p>立即申请 30 天完整版试用，或联系我们讨论设备接入与后处理定制。</p>
+      </div>
+      <div class="fa-bottom-actions">
+        <a class="fa-button fa-button-primary" href="/trial/">申请 30 天试用 <span aria-hidden="true">↗</span></a>
+        <a class="fa-button fa-button-quiet" href="/download/">前往软件下载</a>
+        <a class="fa-button fa-button-quiet" href="/contact/">联系我们</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script is:inline src="/js/hero-tabs.js"></script>
+<script is:inline src="/js/media-playlist.js"></script>

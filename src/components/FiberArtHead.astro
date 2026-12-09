@@ -1,0 +1,66 @@
+---
+import DefaultHead from '@astrojs/starlight/components/Head.astro';
+
+const { entry, lang, locale } = Astro.locals.starlightRoute;
+const english = locale === 'en' || lang === 'en';
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHome = pathname === '' || pathname === '/' || pathname === '/en';
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://fiberart.myshawn.com').toString();
+const description =
+  entry.data.description ||
+  (english
+    ? 'FiberArt is an Automated Fiber Placement (AFP) and filament winding software for trajectory planning, multi-axis simulation, and NC post-processing.'
+    : 'FiberArt 是国产自主开发的自动铺丝（AFP）与纤维缠绕轨迹规划、多轴运动仿真及数控程序输出软件。');
+
+const keywords = english
+  ? 'FiberArt, Automated Fiber Placement, AFP software, filament winding, composite trajectory planning, multi-axis simulation, G-code, KRL, composite manufacturing'
+  : 'FiberArt, 自动铺丝, AFP, 自动铺丝软件, 纤维缠绕, 复合材料, 轨迹规划, 运动仿真, 后处理, G代码, KRL, 龙门铺丝机, 机器人铺丝';
+
+const jsonLd = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: english ? 'FiberArt AFP Software' : 'FiberArt 自动铺丝软件',
+      applicationCategory: 'EngineeringApplication',
+      operatingSystem: 'Windows',
+      softwareVersion: '0.25.5',
+      url: pageUrl,
+      inLanguage: english ? 'en' : 'zh-CN',
+      description,
+      image: 'https://fiberart.myshawn.com/user_guides/images/fiberart_window.png',
+      author: {
+        '@type': 'Person',
+        name: 'Zen Shawn',
+      },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: english ? 'USD' : 'CNY',
+        description: english ? '30-day free evaluation trial' : '提供 30 天免费试用',
+      },
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: entry.data.title,
+      description,
+      inLanguage: english ? 'en' : 'zh-CN',
+      url: pageUrl,
+      author: {
+        '@type': 'Person',
+        name: 'Zen Shawn',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'FiberArt',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://fiberart.myshawn.com/assets/logo.png',
+        },
+      },
+    };
+---
+
+<DefaultHead />
+<meta name="keywords" content={keywords} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

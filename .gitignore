@@ -3,3 +3,7 @@
 .obsidian
 site/
 FiberArtUserGuide/
+node_modules/
+dist/
+.astro/
+public/scripts/

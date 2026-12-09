@@ -1,0 +1,184 @@
+---
+title: All-in-One AFP Software Solution
+description: FiberArt is an independently developed Automated Fiber Placement (AFP) and filament winding software for trajectory planning, multi-axis simulation, and NC post-processing.
+template: splash
+---
+
+<div class="fa-home not-content">
+  <div class="fa-home-bg">
+    <div class="fa-container">
+      <section class="fa-hero">
+        <div class="fa-hero-copy">
+          <h1><span>All-in-One AFP</span><br />Software Solution</h1>
+          <p class="fa-hero-pillars">Trajectory Planning <i>|</i> Motion Simulation <i>|</i> Post-Processing</p>
+          <p class="fa-hero-lead">FiberArt unifies automated fiber placement (AFP) and filament winding trajectory planning, multi-axis simulation, and NC post-processing in one engineering workflow.</p>
+          <div class="fa-hero-actions">
+            <a class="fa-button fa-button-primary" href="/en/trial/">Request a 30-day trial <span aria-hidden="true">↗</span></a>
+            <a class="fa-button fa-button-quiet" href="/en/user_guides/">Read User Manual <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="fa-hero-tags">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Full-Stack In-House</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> AFP &amp; Filament Winding (Surfaces &amp; Mandrels)</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Robots, Gantries &amp; Multi-Axis Kinematics</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Open Plugins &amp; Post-Processors</span>
+          </div>
+        </div>
+
+        <div class="fa-app-frame">
+          <div class="fa-app-bar">
+            <div class="fa-app-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="fa-app-tabs" role="tablist" aria-label="Preview mode">
+              <button type="button" class="fa-app-tab is-active" data-fa-tab="plan" role="tab" aria-selected="true">Path Planning</button>
+              <button type="button" class="fa-app-tab" data-fa-tab="sim" role="tab" aria-selected="false">Motion Simulation</button>
+            </div>
+            <span class="fa-app-status">AFP ENGINE</span>
+          </div>
+          <div class="fa-app-viewport">
+            <video class="is-active" src="/assets/fiberart_plan_spar_demo.webm" autoplay muted playsinline preload="metadata" aria-label="FiberArt trajectory planning for a C-spar component" data-fa-panel="plan"></video>
+            <video src="/assets/fiberart_simulation_spar_demo.webm" muted playsinline preload="auto" aria-label="FiberArt simulation of automated fiber placement on a C-spar component" data-fa-panel="sim" aria-hidden="true"></video>
+          </div>
+          <div class="fa-app-footer">
+            <span id="fa-preview-caption">C-Spar Ply Planning · Tow coverage and trajectory preview</span>
+            <span>STEP / IGES → G-Code / KRL</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="fa-specs-bar" aria-label="Key specifications">
+        <div class="fa-spec-item">
+          <strong>STEP / IGES</strong>
+          <span>Direct CAD surface import without vendor lock-in</span>
+        </div>
+        <div class="fa-spec-item">
+          <strong>6+ Axis Sync</strong>
+          <span>Coordinated solving for robots, gantries, tracks, and positioners</span>
+        </div>
+        <div class="fa-spec-item">
+          <strong>G-Code / KRL</strong>
+          <span>Built-in templates and customizable machine post-processors</span>
+        </div>
+        <div class="fa-spec-item">
+          <strong>Python SDK</strong>
+          <span>Open plugin API and JSON ply interchange format</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="fa-container">
+    <section class="fa-section" aria-label="Feature Breakdown">
+      <div class="fa-section-head">
+        <div>
+          <span class="fa-section-kicker">Core Features</span>
+          <h2>Key Capabilities in Detail</h2>
+        </div>
+        <p>From surface ply planning and process-quality inspection to multi-axis simulation and NC delivery.</p>
+      </div>
+
+      <div class="fa-feature-rows">
+        <article class="fa-feature-row">
+          <div class="fa-feature-copy">
+            <span class="fa-feature-num">01 / TRAJECTORY PLANNING</span>
+            <h3>Complex Surface &amp; Winding Path Planning</h3>
+            <p>Import STEP/IGES CAD surfaces directly and generate manufacturable paths for spars, contoured skins, and axisymmetric mandrels.</p>
+            <ul class="fa-feature-bullets">
+              <li>Fixed-angle, geodesic, steered, and filament-winding strategies</li>
+              <li>Course rotation for revolution parts and envelope-surface linking paths</li>
+              <li>Interactive tow editing, boundary re-trimming, and JSON ply import</li>
+            </ul>
+            <a class="fa-text-link" href="/en/user_guides/ply_planner/">Explore Ply Planner Docs <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="fa-feature-media" data-fa-playlist>
+            <video class="is-active" src="/assets/fiberart_plan_spar_demo.webm" autoplay muted playsinline preload="metadata" aria-label="FiberArt C-spar AFP trajectory planning demo" data-fa-slide></video>
+            <video src="/assets/fiberart_plan_revolution_demo.webm" muted playsinline preload="auto" aria-label="FiberArt revolution part AFP trajectory planning demo" data-fa-slide aria-hidden="true"></video>
+            <div class="fa-playlist-bar" aria-label="Switch trajectory planning demo">
+              <button type="button" class="fa-playlist-btn is-active" data-fa-slide-btn aria-pressed="true">C-Spar</button>
+              <button type="button" class="fa-playlist-btn" data-fa-slide-btn aria-pressed="false">Revolution</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="fa-feature-row is-reversed">
+          <div class="fa-feature-copy">
+            <span class="fa-feature-num">02 / MOTION SIMULATION</span>
+            <h3>Multi-Axis Cell &amp; Kinematics Simulation</h3>
+            <p>Assemble robots, linear tracks, positioners, and AFP heads in one virtual cell to verify reachability and smooth motion before production.</p>
+            <ul class="fa-feature-bullets">
+              <li>Coordinated inverse-kinematics solving with joint-limit and singularity alerts</li>
+              <li>Progressive dynamic fiber-band and boundary rendering during playback</li>
+              <li>Collision detection between head, tooling, and cell structures</li>
+            </ul>
+            <a class="fa-text-link" href="/en/user_guides/simulation/">Explore Simulation Guide <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="fa-feature-media" data-fa-playlist>
+            <video class="is-active" src="/assets/fiberart_simulation_spar_demo.webm" autoplay muted playsinline preload="metadata" aria-label="FiberArt robotic AFP motion simulation demo" data-fa-slide></video>
+            <video src="/assets/fiberart_simulation_machine_demo.webm" muted playsinline preload="auto" aria-label="FiberArt horizontal machine AFP motion simulation demo" data-fa-slide aria-hidden="true"></video>
+            <video src="/assets/fiberart_simulation_gantry_demo.webm" muted playsinline preload="auto" aria-label="FiberArt gantry AFP motion simulation demo" data-fa-slide aria-hidden="true"></video>
+            <video src="/assets/fiberart_simulation_gantry_robot_demo.webm" muted playsinline preload="auto" aria-label="FiberArt 6-axis robot on 3-axis gantry AFP simulation demo" data-fa-slide aria-hidden="true"></video>
+            <div class="fa-playlist-bar" aria-label="Switch motion simulation demo">
+              <button type="button" class="fa-playlist-btn is-active" data-fa-slide-btn aria-pressed="true">Robot</button>
+              <button type="button" class="fa-playlist-btn" data-fa-slide-btn aria-pressed="false">Horizontal</button>
+              <button type="button" class="fa-playlist-btn" data-fa-slide-btn aria-pressed="false">Gantry</button>
+              <button type="button" class="fa-playlist-btn" data-fa-slide-btn aria-pressed="false">Gantry+Robot</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="fa-feature-row">
+          <div class="fa-feature-copy">
+            <span class="fa-feature-num">03 / PROCESS ANALYSIS</span>
+            <h3>Coverage, Steering &amp; Angle Inspection</h3>
+            <p>Evaluate laminate manufacturability immediately after planning to catch defects early and refine paths locally.</p>
+            <ul class="fa-feature-bullets">
+              <li>Visual gap and overlap coverage analysis across complex surfaces</li>
+              <li>Minimum steering radius and fiber-angle deviation checks</li>
+              <li>Granular ply/tow property control and open JSON interchange</li>
+            </ul>
+            <a class="fa-text-link" href="/en/user_guides/plan_parameters/">Explore Planning Parameters <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="fa-feature-media" data-fa-playlist>
+            <video class="is-active" src="/assets/fiberart_analysis_steering_demo.webm" autoplay muted playsinline preload="metadata" aria-label="FiberArt steering radius analysis demo" data-fa-slide></video>
+            <video src="/assets/fiberart_analysis_angle_demo.webm" muted playsinline preload="auto" aria-label="FiberArt placement angle analysis demo" data-fa-slide aria-hidden="true"></video>
+            <div class="fa-playlist-bar" aria-label="Switch process analysis demo">
+              <button type="button" class="fa-playlist-btn is-active" data-fa-slide-btn aria-pressed="true">Steering Radius</button>
+              <button type="button" class="fa-playlist-btn" data-fa-slide-btn aria-pressed="false">Fiber Angle</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="fa-feature-row is-reversed">
+          <div class="fa-feature-copy">
+            <span class="fa-feature-num">04 / POST &amp; INTEGRATION</span>
+            <h3>NC Output &amp; Open Extensibility</h3>
+            <p>Deliver machine-ready programs for diverse controllers and customize cell kinematics, calibration, and UI plugins.</p>
+            <ul class="fa-feature-bullets">
+              <li>Export Siemens G-code, KUKA KRL, and custom post-processor templates</li>
+              <li>Built-in workpiece registration, TCP calibration, and Lua positioners</li>
+              <li>Python SDK &amp; Qt panel support for custom equipment integration</li>
+            </ul>
+            <a class="fa-text-link" href="/en/advanced/post_process/">Explore Post-Processing &amp; Integration <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="fa-feature-media">
+            <video src="/assets/fiberart_postprocess_krl_demo.webm" autoplay loop muted playsinline preload="metadata" aria-label="FiberArt KRL and G-code export demo"></video>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="fa-bottom-cta">
+      <div>
+        <span class="fa-section-kicker">Get Started</span>
+        <h2>Validate your placement plan on a real part</h2>
+        <p>Request a 30-day evaluation license or talk with us about equipment integration and custom post-processors.</p>
+      </div>
+      <div class="fa-bottom-actions">
+        <a class="fa-button fa-button-primary" href="/en/trial/">Request a 30-day Trial <span aria-hidden="true">↗</span></a>
+        <a class="fa-button fa-button-quiet" href="/en/download/">Downloads</a>
+        <a class="fa-button fa-button-quiet" href="/en/contact/">Contact Us</a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script is:inline src="/js/hero-tabs.js"></script>
+<script is:inline src="/js/media-playlist.js"></script>

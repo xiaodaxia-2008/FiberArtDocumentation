@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(git tag --sort=-vrefname)"
-    ],
-    "deny": [],
-    "ask": []
-  }
-}

@@ -1,0 +1,114 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+
+const { entry, lang, locale } = Astro.locals.starlightRoute;
+const english = locale === 'en' || lang === 'en';
+const prefix = english ? '/en' : '';
+const isSplash = entry.data.template === 'splash';
+const hideFooter = entry.data.hideFooter === true;
+
+const footerCols = english
+  ? [
+      {
+        title: 'Product',
+        links: [
+          { label: 'Overview', href: `${prefix}/` },
+          { label: 'Workflow', href: `${prefix}/user_guides/current_workflow/` },
+          { label: 'Download', href: `${prefix}/download/` },
+          { label: 'Request Trial', href: `${prefix}/trial/` },
+        ],
+      },
+      {
+        title: 'Documentation',
+        links: [
+          { label: 'User Manual', href: `${prefix}/user_guides/` },
+          { label: 'Advanced Guides', href: `${prefix}/advanced/` },
+          { label: 'Changelog', href: `${prefix}/user_guides/changelog/` },
+          { label: 'Insights', href: `${prefix}/blog/` },
+        ],
+      },
+      {
+        title: 'Contact',
+        links: [
+          { label: 'Contact Us', href: `${prefix}/contact/` },
+          { label: 'fiberart@myshawn.com', href: 'mailto:fiberart@myshawn.com' },
+          { label: 'QQ Group 959826007', href: 'https://qm.qq.com/q/4qmMJzRYt2', external: true },
+        ],
+      },
+    ]
+  : [
+      {
+        title: '产品与获取',
+        links: [
+          { label: '产品概览', href: `${prefix}/` },
+          { label: '工作流程', href: `${prefix}/user_guides/current_workflow/` },
+          { label: '软件下载', href: `${prefix}/download/` },
+          { label: '申请试用', href: `${prefix}/trial/` },
+        ],
+      },
+      {
+        title: '文档与技术',
+        links: [
+          { label: '用户手册', href: `${prefix}/user_guides/` },
+          { label: '进阶使用', href: `${prefix}/advanced/` },
+          { label: '更新日志', href: `${prefix}/user_guides/changelog/` },
+          { label: '技术分享', href: `${prefix}/blog/` },
+        ],
+      },
+      {
+        title: '联系与交流',
+        links: [
+          { label: '联系我们', href: `${prefix}/contact/` },
+          { label: 'fiberart@myshawn.com', href: 'mailto:fiberart@myshawn.com' },
+          { label: 'QQ 交流群 959826007', href: 'https://qm.qq.com/q/4qmMJzRYt2', external: true },
+        ],
+      },
+    ];
+---
+
+{!isSplash && !hideFooter && <DefaultFooter />}
+
+{isSplash && (
+  <footer class="fa-footer">
+    <div class="fa-footer-inner">
+      <div class="fa-footer-brand">
+        <a class="fa-brand" href={`${prefix}/`} aria-label="FiberArt home">
+          <span class="fa-brand-mark"><img src="/assets/logo.svg" alt="" width="34" height="34" /></span>
+          <span class="fa-brand-copy">
+            <strong>FiberArt</strong>
+            <small>{english ? 'AFP PLANNING SYSTEM' : '自动铺丝规划系统'}</small>
+          </span>
+        </a>
+        <p class="fa-footer-tagline">
+          {english
+            ? 'Automated fiber placement planning, multi-axis simulation, and NC program output for composite manufacturing.'
+            : '面向复杂曲面的自动铺丝（AFP）轨迹规划、多轴仿真与数控程序输出平台。'}
+        </p>
+      </div>
+      <div class="fa-footer-cols">
+        {footerCols.map((col) => (
+          <div class="fa-footer-col">
+            <h3>{col.title}</h3>
+            <ul>
+              {col.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="fa-footer-bottom">
+      <span>Copyright © 2022 - {new Date().getFullYear()} Zen Shawn{english ? '. All rights reserved.' : ' · 保留所有权利。'}</span>
+      <span>{english ? 'Built with Astro & Starlight' : '基于 Astro + Starlight 构建'}</span>
+    </div>
+  </footer>
+)}

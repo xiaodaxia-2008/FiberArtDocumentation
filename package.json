@@ -1,0 +1,30 @@
+{
+  "name": "fiberart-documentation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run build:mermaid && astro build",
+    "build:mermaid": "esbuild src/scripts/mermaid-init.js --bundle --splitting --format=esm --outdir=public/scripts --entry-names=mermaid-init --chunk-names=chunks/[name]-[hash]",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14",
+    "katex": "^0.19.1",
+    "mermaid": "^12.4.1",
+    "rehype-katex": "^7.0.1",
+    "remark-heading-id": "^1.0.1",
+    "remark-math": "^6.0.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,94 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
+
+const { locale, lang } = Astro.locals.starlightRoute;
+const english = locale === 'en' || lang === 'en';
+const prefix = english ? '/en' : '';
+const labels = english
+  ? {
+      home: 'Overview',
+      manual: 'User Manual',
+      download: 'Download',
+      stories: 'Insights',
+      contact: 'Contact',
+      apply: 'Get a trial',
+      themeToggle: 'Toggle color theme',
+    }
+  : {
+      home: '产品概览',
+      manual: '用户手册',
+      download: '软件下载',
+      stories: '技术分享',
+      contact: '联系我们',
+      apply: '申请试用',
+      themeToggle: '切换浅色/深色主题',
+    };
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const homePath = prefix || '/';
+const matchSection = (base: string) =>
+  pathname === base || pathname.startsWith(`${base}/`);
+
+const navItems = [
+  { label: labels.home, href: `${prefix}/`, active: pathname === homePath },
+  {
+    label: labels.manual,
+    href: `${prefix}/user_guides/`,
+    active: matchSection(`${prefix}/user_guides`) || matchSection(`${prefix}/advanced`),
+  },
+  { label: labels.download, href: `${prefix}/download/`, active: matchSection(`${prefix}/download`) },
+  { label: labels.stories, href: `${prefix}/blog/`, active: matchSection(`${prefix}/blog`) },
+  { label: labels.contact, href: `${prefix}/contact/`, active: matchSection(`${prefix}/contact`) },
+];
+const isTrialActive = matchSection(`${prefix}/trial`);
+---
+
+<div class="fa-header">
+  <a class="fa-brand" href={`${prefix}/`} aria-label="FiberArt home">
+    <span class="fa-brand-mark"><img src="/assets/logo.svg" alt="" width="34" height="34" /></span>
+    <span class="fa-brand-copy">
+      <strong>FiberArt</strong>
+      <small>{english ? 'AFP PLANNING SYSTEM' : '自动铺丝规划系统'}</small>
+    </span>
+  </a>
+
+  <nav class="fa-primary-nav" aria-label={english ? 'Main navigation' : '主导航'}>
+    {navItems.map((item) => (
+      <a href={item.href} class:list={{ 'fa-nav-link': true, 'is-active': item.active }} aria-current={item.active ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
+
+  <div class="fa-header-tools">
+    <Search />
+    <span class="fa-header-divider" aria-hidden="true"></span>
+    <button type="button" class="fa-theme-toggle" id="fa-theme-toggle" aria-label={labels.themeToggle} title={labels.themeToggle}>
+      <svg class="fa-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </svg>
+      <svg class="fa-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg>
+    </button>
+    <LanguageSelect />
+    <a class:list={{ 'fa-header-cta': true, 'is-active': isTrialActive }} href={`${prefix}/trial/`} aria-current={isTrialActive ? 'page' : undefined}>{labels.apply}<span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('fa-theme-toggle');
+    if (!btn) return;
+    function currentTheme() {
+      return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    }
+    btn.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('starlight-theme', next);
+      } catch (e) {}
+    });
+  })();
+</script>

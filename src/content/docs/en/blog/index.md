@@ -12,6 +12,16 @@ template: splash
   </header>
 
   <div class="fa-blog-grid">
+    <a class="fa-blog-card" href="/blog/posts/fiberart-tcp-calibration/">
+      <div class="fa-blog-meta">
+        <span>2026-12-30</span>
+        <span class="fa-tag">Calibration</span>
+        <span class="fa-tag">TCP</span>
+      </div>
+      <h2>TCP Calibration Principle &amp; FiberArt Usage Guide (中文)</h2>
+      <p>Pivot calibration principle, pose sampling requirements, and step-by-step TCP calibration instructions in FiberArt.</p>
+      <span class="fa-card-link">Read article <b aria-hidden="true">→</b></span>
+    </a>
     <a class="fa-blog-card" href="/blog/posts/fiberart-import-external-plies/">
       <div class="fa-blog-meta">
         <span>2025-06-26</span>

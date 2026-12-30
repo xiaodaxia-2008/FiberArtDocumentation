@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="固定尖点法标定原理图">
+          <rect x="0" y="0" width="800" height="280" rx="6" fill="#f8fafd"/>
+          <!-- Base surface -->
+          <rect x="130" y="232" width="540" height="14" rx="3" fill="#94a3b8"/>
+          <rect x="374" y="216" width="52" height="16" rx="2" fill="#475569"/>
+          <polygon points="388,216 400,164 412,216" fill="#64748b" stroke="#334155" stroke-width="1.4"/>
+
+          <!-- Sphere arc -->
+          <path d="M210,148 A190,190 0 0,1 590,148" fill="none" stroke="#93b4f5" stroke-width="2" stroke-dasharray="6,5"/>
+          <text x="400" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#1a56db">各组法兰中心位于以固定尖点为球心的球面上</text>
+
+          <!-- Pose 1 -->
+          <g transform="translate(400,164) rotate(-52)">
+            <rect x="-11" y="-132" width="22" height="16" rx="2" fill="#3b82f6" stroke="#1e40af" stroke-width="1.5"/>
+            <rect x="-7" y="-116" width="14" height="78" rx="2" fill="#dbeafe" stroke="#1a56db" stroke-width="1.5"/>
+            <polygon points="-7,-38 0,0 7,-38" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+            <circle cx="0" cy="-116" r="4.5" fill="#fff" stroke="#1e40af" stroke-width="2"/>
+          </g>
+          <text x="234" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">位姿 1</text>
+
+          <!-- Pose 2 -->
+          <g transform="translate(400,164) rotate(-18)">
+            <rect x="-11" y="-132" width="22" height="16" rx="2" fill="#0284c7" stroke="#075985" stroke-width="1.5"/>
+            <rect x="-7" y="-116" width="14" height="78" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+            <polygon points="-7,-38 0,0 7,-38" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+            <circle cx="0" cy="-116" r="4.5" fill="#fff" stroke="#075985" stroke-width="2"/>
+          </g>
+          <text x="342" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#075985">位姿 2</text>
+
+          <!-- Pose 3 -->
+          <g transform="translate(400,164) rotate(22)">
+            <rect x="-11" y="-132" width="22" height="16" rx="2" fill="#0f766e" stroke="#115e59" stroke-width="1.5"/>
+            <rect x="-7" y="-116" width="14" height="78" rx="2" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+            <polygon points="-7,-38 0,0 7,-38" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+            <circle cx="0" cy="-116" r="4.5" fill="#fff" stroke="#115e59" stroke-width="2"/>
+          </g>
+          <text x="468" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">位姿 3</text>
+
+          <!-- Pose 4 -->
+          <g transform="translate(400,164) rotate(56)">
+            <rect x="-11" y="-132" width="22" height="16" rx="2" fill="#4f46e5" stroke="#3730a3" stroke-width="1.5"/>
+            <rect x="-7" y="-116" width="14" height="78" rx="2" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+            <polygon points="-7,-38 0,0 7,-38" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+            <circle cx="0" cy="-116" r="4.5" fill="#fff" stroke="#3730a3" stroke-width="2"/>
+          </g>
+          <text x="572" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730a3">位姿 4</text>
+
+          <!-- Fixed pivot point -->
+          <circle cx="400" cy="164" r="11" fill="rgba(180,35,24,0.15)"/>
+          <circle cx="400" cy="164" r="5.5" fill="#b42318" stroke="#fff" stroke-width="1.8"/>
+          <text x="520" y="186" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b42318">固定参考尖点（p_pivot）</text>
+          <line x1="410" y1="169" x2="452" y2="182" stroke="#b42318" stroke-width="1.2"/>
+
+          <!-- Legend -->
+          <rect x="44" y="180" width="194" height="36" rx="5" fill="#fff" stroke="#cbd5e1"/>
+          <circle cx="60" cy="198" r="4.5" fill="#fff" stroke="#1e40af" stroke-width="2"/>
+          <text x="72" y="202" font-size="12" fill="#334155">记录的法兰位姿 (R_i, t_i)</text>
+        </svg>

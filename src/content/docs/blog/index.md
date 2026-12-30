@@ -12,6 +12,16 @@ template: splash
   </header>
 
   <div class="fa-blog-grid">
+    <a class="fa-blog-card" href="/blog/posts/fiberart-tcp-calibration/">
+      <div class="fa-blog-meta">
+        <span>2026-12-30</span>
+        <span class="fa-tag">TCP 标定</span>
+        <span class="fa-tag">操作指南</span>
+      </div>
+      <h2>TCP 标定原理与 FiberArt 操作说明</h2>
+      <p>介绍固定尖点法（Pivot Calibration）工具中心点标定原理、采样姿态要求及 FiberArt 中的具体操作步骤。</p>
+      <span class="fa-card-link">阅读全文 <b aria-hidden="true">→</b></span>
+    </a>
     <a class="fa-blog-card" href="/blog/posts/fiberart-import-external-plies/">
       <div class="fa-blog-meta">
         <span>2025-06-26</span>

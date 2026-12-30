@@ -122,6 +122,19 @@
 </tr>
 </tbody>
 </table>
+<div class="sl-heading-wrapper level-h3"><h3 id="无运动学解算仅能记录关节角时的处理方法">无运动学解算（仅能记录关节角）时的处理方法</h3><a class="sl-anchor-link" href="#无运动学解算仅能记录关节角时的处理方法"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “无运动学解算（仅能记录关节角）时的处理方法”</span></a></div>
+<p>若现场机器人控制器无法直接输出笛卡尔位姿、仅能读取<strong>关节角</strong>，可借助 FiberArt 中已配置好运动学的<strong>机器人节点</strong>或<strong>仿真组</strong>完成正运动学计算，再将位姿复制到标定面板：</p>
+<ol>
+<li><strong>确认未叠加旧 TCP 偏移</strong>：机器人节点与仿真组位姿控件显示的是工具末端位姿（<code dir="auto">TipPose</code>）。操作前请确保 FiberArt 中的机器人<strong>未挂载工具</strong>，或当前工具的 TCP 偏移为零（<code dir="auto">[0, 0, 0, 0, 0, 0, 1]</code>），此时显示的位姿才等于<strong>法兰位姿</strong>。</li>
+<li><strong>输入关节角</strong>：在场景树中选中<strong>机器人节点</strong>或<strong>仿真组</strong>，在其属性面板的<strong>关节控制区</strong>按当前单位（如度 <code dir="auto">°</code> / 弧度 <code dir="auto">rad</code>）依次输入现场记录的一组关节值。若已以空格分隔的形式复制了关节值，也可点击关节控制区的 <strong>粘贴</strong> 按钮填入。</li>
+<li><strong>复制位姿</strong>：确认各组采样保持同一参考系且机器人底座未发生移动后（如使用 <strong>世界坐标系</strong>，需保证导轨等外部轴位置不变；在机器人节点属性中也可将 <strong>参考系:</strong> 切换为 <strong>基座坐标系</strong>），点击<strong>位姿控制区</strong>（而非关节控制区）的 <strong>复制</strong> 按钮。软件会将当前位姿以 7 元素 JSON 数组 <code dir="auto">[x, y, z, i, j, k, w]</code>（位置单位为米）写入剪贴板。</li>
+<li><strong>粘贴到 TCP 标定面板</strong>：切换回 <strong>TCP 标定</strong> 面板，点击对应 <strong>法兰位姿</strong> 组的 <strong>粘贴</strong> 按钮导入该组数据。</li>
+<li>对其余采样组重复步骤 2～4（至少 3 组，建议 4～6 组）。</li>
+</ol>
+<aside aria-label="注意" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"></path></svg>注意</p><div class="starlight-aside__content"><ul>
+<li>**不要点击关节控制区的「复制」**粘贴到标定界面：关节控制区复制的是空格分隔的关节值，而 TCP 标定面板的 <strong>粘贴</strong> 仅接受 7 元素位姿 JSON <code dir="auto">[x, y, z, i, j, k, w]</code>。</li>
+<li>在 <strong>仿真组</strong> 面板中，位姿控制区的 <strong>复制</strong> 始终输出<strong>世界坐标系</strong>下的位姿（即使切换了参考坐标系下拉框）；只要标定采集期间底座/导轨位置固定不变，求解结果同样正确。</li>
+</ul></div></aside>
 <div class="sl-heading-wrapper level-h3"><h3 id="步骤-4计算并获取结果">步骤 4：计算并获取结果</h3><a class="sl-anchor-link" href="#步骤-4计算并获取结果"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “步骤 4：计算并获取结果”</span></a></div>
 <p>核对各组数据无误后，点击 <strong>计算 TCP</strong>。求解成功后，软件会弹出结果对话框：</p>
 <ul>

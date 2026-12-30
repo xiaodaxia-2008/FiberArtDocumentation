@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="法兰坐标系与TCP位置偏移示意图">
+          <defs>
+            <marker id="arrB" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 9 3, 0 6" fill="#1a56db"/>
+            </marker>
+            <marker id="arrR" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 9 3, 0 6" fill="#b42318"/>
+            </marker>
+            <marker id="arrG" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 9 3, 0 6" fill="#157347"/>
+            </marker>
+            <marker id="arrO" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 9 3, 0 6" fill="#b45309"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="800" height="220" rx="6" fill="#f8fafd"/>
+
+          <!-- Wrist & Flange -->
+          <rect x="70" y="84" width="128" height="56" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="1.8"/>
+          <rect x="198" y="68" width="22" height="88" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.8"/>
+          <text x="134" y="117" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e293b">机器人末端</text>
+          <text x="209" y="182" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">法兰中心</text>
+
+          <!-- Tool -->
+          <path d="M220,90 L368,90 L422,130 L520,130 L520,154 L412,154 L358,134 L220,134 Z" fill="#dbeafe" stroke="#1a56db" stroke-width="1.8"/>
+          <polygon points="520,130 572,142 520,154" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+          <text x="350" y="78" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1a56db">工具</text>
+
+          <!-- Flange frame axes -->
+          <circle cx="220" cy="112" r="5" fill="#1a56db" stroke="#fff" stroke-width="1.8"/>
+          <line x1="220" y1="112" x2="288" y2="112" stroke="#b42318" stroke-width="2.2" marker-end="url(#arrR)"/>
+          <text x="296" y="116" font-size="12.5" font-weight="700" fill="#b42318">Z</text>
+          <line x1="220" y1="112" x2="220" y2="48" stroke="#157347" stroke-width="2.2" marker-end="url(#arrG)"/>
+          <text x="220" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#157347">X / Y</text>
+
+          <!-- TCP point -->
+          <circle cx="574" cy="142" r="6" fill="#b42318" stroke="#fff" stroke-width="2"/>
+          <text x="574" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b42318">TCP（工具中心点）</text>
+
+          <!-- Offset vector -->
+          <line x1="220" y1="112" x2="564" y2="141" stroke="#b45309" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrO)"/>
+          <rect x="336" y="168" width="166" height="30" rx="5" fill="#fff8eb" stroke="#d97706" stroke-width="1.2"/>
+          <text x="419" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5b00">待求偏移：p_tcp = (X, Y, Z)</text>
+
+          <!-- Right caption box -->
+          <rect x="632" y="34" width="144" height="106" rx="6" fill="#fff" stroke="#cbd5e1"/>
+          <text x="704" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">标定目标</text>
+          <text x="646" y="86" font-size="12.5" fill="#334155">求取法兰中心到</text>
+          <text x="646" y="106" font-size="12.5" fill="#334155">TCP 在法兰坐标系</text>
+          <text x="646" y="126" font-size="12.5" fill="#334155">中的平移向量。</text>
+        </svg>

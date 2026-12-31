@@ -6,6 +6,23 @@ prev: false
 next: false
 ---
 
+## v0.26.0 (2026.12.31)
+
+- The runtime no longer depends on Python: post-processors render with native Jinja2, LuaJIT trajectory post-processors are supported with a Siemens 840D XOUT example script, and Lua post-processors can prompt for parameters in an interactive dialog.
+- New Batch Ply Planning dock panel and CATIA CPD COM import, with equidistant boundary drop-off, scene preview and multi-curve selection.
+- Ply and global parameters are now generated from schemas; parameter panels support laminate inheritance, dynamic visibility and collapsible groups, and property panels are more compact.
+- Surface queries gain 2D/3D strategies with 3D as the default, enabling multi-region layup planning and more reliable boundary classification.
+- Mesh curve offsets add a wavefront geodesic algorithm selectable in the property panel, making offsets on dense meshes faster and more stable.
+- New curve-conforming mesh refinement API and a MeshRefineTest example plugin (not built by default).
+- Ply coverage analysis now uses a layered face index, supports multi-region and holed regions, and speeds up wing coverage analysis.
+- Unified calibration panels with new positioner calibration and error metrics.
+- The CNC digital twin supports per-group LuaJIT driver runtimes and a reorganized status, telemetry and joint mapping UI.
+- Feed restart supports transit pre-feed and three restart modes, and the pre-feed distance becomes a pre-feed ratio.
+- The robot URDF editor supports continuous joints and cancelling, and keeps attachments, simulation groups and robot names when updating a model.
+- ZenLicense upgrade with local and floating license modes and a trusted clock.
+- CATIA files can be opened directly, and update notes support rich text and optional update notices.
+- Fixed crashes when simulating empty courses, multi-region reference curve cropping, duplicate reference points, node color deserialization and other issues.
+
 ## v0.25.5 (2026.12.4)
 
 - Upgraded license verification and device identification for improved authorization stability. Existing software-licensed certificates may stop working after upgrading and require re-signing; apply directly at the new license hub ([https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt](https://zen-license-hub.myshawn.com/client/requestLicense/FiberArt)) using the v2.0.0 tool as instructed on the page, or contact [fiberart@myshawn.com](mailto:fiberart@myshawn.com).

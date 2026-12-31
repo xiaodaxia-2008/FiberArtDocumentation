@@ -6,6 +6,11 @@ prev: false
 next: false
 ---
 
+## v0.26.1 (2026.12.31)
+
+- The online post-processor library now supports installing Lua script post-processors such as the Siemens 840D XOUT.
+- When the Python runtime is disabled, the online library no longer lists Python post-processors that cannot run; installed ones stay visible so they can be removed.
+
 ## v0.26.0 (2026.12.31)
 
 - The runtime no longer depends on Python: post-processors render with native Jinja2, LuaJIT trajectory post-processors are supported with a Siemens 840D XOUT example script, and Lua post-processors can prompt for parameters in an interactive dialog.

@@ -91,7 +91,7 @@ template: splash
   </div>
 </div>
 
-<div class="fa-modal-backdrop" id="fa-pw-modal" role="dialog" aria-modal="true" aria-labelledby="fa-pw-title" hidden>
+<div class="fa-modal-backdrop not-content" id="fa-pw-modal" role="dialog" aria-modal="true" aria-labelledby="fa-pw-title" hidden>
   <form class="fa-modal" id="fa-pw-form">
     <h3 id="fa-pw-title">输入下载口令</h3>
     <p>请输入本周下载口令以开始下载安装包（口令随试用审批邮件发送）。</p>

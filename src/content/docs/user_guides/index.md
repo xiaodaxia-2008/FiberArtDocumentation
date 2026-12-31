@@ -12,7 +12,7 @@ next: false
 
 | 适用版本 | 最近更新 |
 | --- | --- |
-| FiberArt **v0.26.1** | **2026-12-31** |
+| FiberArt **v0.26.2** | **2026-12-31** |
 
 :::caution[版本差异]
 其他版本的界面可能不同；如发现文档差异，请[联系我们](mailto:fiberart@myshawn.com)。

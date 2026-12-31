@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
@@ -9,9 +10,18 @@ import { sidebar } from './src/navigation.mjs';
 
 export default defineConfig({
   site: 'https://fiberart.myshawn.com',
+  vite: {
+    server: {
+      watch: {
+        ignored: ['**/.venv/**', '**/dist/**', '**/public/scripts/**'],
+      },
+    },
+  },
   markdown: {
-    remarkPlugins: [remarkMath, /** @type {any} */ (remarkHeadingId)],
-    rehypePlugins: [rehypeKatex],
+    processor: unified({
+      remarkPlugins: [remarkMath, /** @type {any} */ (remarkHeadingId)],
+      rehypePlugins: [rehypeKatex],
+    }),
   },
   integrations: [
     sitemap(),

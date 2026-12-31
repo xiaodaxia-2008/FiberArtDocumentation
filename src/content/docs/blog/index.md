@@ -12,6 +12,36 @@ template: splash
   </header>
 
   <div class="fa-blog-grid">
+    <a class="fa-blog-card" href="/blog/posts/fiberart-forward-kinematics/">
+      <div class="fa-blog-meta">
+        <span>2026-12-31</span>
+        <span class="fa-tag">正运动学</span>
+        <span class="fa-tag">DH 参数</span>
+      </div>
+      <h2>机器人正运动学：从 DH 参数到串联六轴与龙门机床</h2>
+      <p>介绍机器人正运动学的基本原理与 4×4 齐次矩阵连乘方法，分别以通用串联六轴机械臂（标准 DH 法）与六自由度龙门机床（XYZ-ABC）为例推导末端位姿。</p>
+      <span class="fa-card-link">阅读全文 <b aria-hidden="true">→</b></span>
+    </a>
+    <a class="fa-blog-card" href="/blog/posts/fiberart-pose-transformations/">
+      <div class="fa-blog-meta">
+        <span>2026-12-31</span>
+        <span class="fa-tag">位姿变换</span>
+        <span class="fa-tag">齐次矩阵</span>
+      </div>
+      <h2>空间位姿的变换：4×4 齐次矩阵、左乘与右乘</h2>
+      <p>介绍三维空间 4×4 齐次变换矩阵的构造与求逆、坐标系链式变换、左乘（参考系）与右乘（自身系）的几何含义及工业机器人应用。</p>
+      <span class="fa-card-link">阅读全文 <b aria-hidden="true">→</b></span>
+    </a>
+    <a class="fa-blog-card" href="/blog/posts/fiberart-pose-representations/">
+      <div class="fa-blog-meta">
+        <span>2026-12-31</span>
+        <span class="fa-tag">位姿表示</span>
+        <span class="fa-tag">欧拉角</span>
+      </div>
+      <h2>空间位姿的表示方法与格式转换</h2>
+      <p>介绍三维空间位姿的平移与旋转表示方法（旋转矩阵、欧拉角、轴角、四元数）、格式间转换关系及常见工业机器人的姿态定义。</p>
+      <span class="fa-card-link">阅读全文 <b aria-hidden="true">→</b></span>
+    </a>
     <a class="fa-blog-card" href="/blog/posts/fiberart-positioner-axis-calibration/">
       <div class="fa-blog-meta">
         <span>2026-12-31</span>

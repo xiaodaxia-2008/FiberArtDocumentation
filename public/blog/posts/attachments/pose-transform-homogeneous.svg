@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4x4 齐次变换矩阵的分块结构示意图">
+  <rect x="0" y="0" width="800" height="230" rx="8" fill="#f8fafd"/>
+
+  <!-- Left: Matrix bracket and blocks -->
+  <text x="58" y="122" font-size="22" font-weight="700" fill="#0f172a">T =</text>
+
+  <!-- Left bracket -->
+  <path d="M 118 32 L 106 32 L 106 198 L 118 198" fill="none" stroke="#334155" stroke-width="2.4"/>
+  <!-- Right bracket -->
+  <path d="M 392 32 L 404 32 L 404 198 L 392 198" fill="none" stroke="#334155" stroke-width="2.4"/>
+
+  <!-- R block (3x3) -->
+  <rect x="122" y="38" width="186" height="114" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="215" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">R (3 × 3)</text>
+  <text x="215" y="100" text-anchor="middle" font-size="12" fill="#1e3a8a">r<tspan font-size="72%" dy="2.5">11</tspan><tspan dy="-2.5">　r</tspan><tspan font-size="72%" dy="2.5">12</tspan><tspan dy="-2.5">　r</tspan><tspan font-size="72%" dy="2.5">13</tspan></text>
+  <text x="215" y="119" text-anchor="middle" font-size="12" fill="#1e3a8a">r<tspan font-size="72%" dy="2.5">21</tspan><tspan dy="-2.5">　r</tspan><tspan font-size="72%" dy="2.5">22</tspan><tspan dy="-2.5">　r</tspan><tspan font-size="72%" dy="2.5">23</tspan></text>
+  <text x="215" y="138" text-anchor="middle" font-size="12" fill="#1e3a8a">r<tspan font-size="72%" dy="2.5">31</tspan><tspan dy="-2.5">　r</tspan><tspan font-size="72%" dy="2.5">32</tspan><tspan dy="-2.5">　r</tspan><tspan font-size="72%" dy="2.5">33</tspan></text>
+
+  <!-- t block (3x1) -->
+  <rect x="316" y="38" width="72" height="114" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="352" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#9a5b00">t (3×1)</text>
+  <text x="352" y="100" text-anchor="middle" font-size="12" fill="#78350f">t<tspan font-size="72%" dy="2.5">x</tspan></text>
+  <text x="352" y="119" text-anchor="middle" font-size="12" fill="#78350f">t<tspan font-size="72%" dy="2.5">y</tspan></text>
+  <text x="352" y="138" text-anchor="middle" font-size="12" fill="#78350f">t<tspan font-size="72%" dy="2.5">z</tspan></text>
+
+  <!-- 0 row -->
+  <rect x="122" y="160" width="186" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="215" y="181" text-anchor="middle" font-size="12.5" font-weight="600" fill="#475569">0　　　0　　　0</text>
+
+  <!-- 1 cell -->
+  <rect x="316" y="160" width="72" height="32" rx="5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="352" y="181" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1</text>
+
+  <!-- Right explanations -->
+  <rect x="444" y="34" width="332" height="50" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+  <rect x="456" y="47" width="10" height="24" rx="3" fill="#2563eb"/>
+  <text x="476" y="57" font-size="12.5" font-weight="700" fill="#0f172a">旋转块 R（3×3）</text>
+  <text x="476" y="74" font-size="11.5" fill="#64748b">描述姿态朝向；三列即新坐标轴 X'、Y'、Z' 方向</text>
+
+  <rect x="444" y="94" width="332" height="50" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+  <rect x="456" y="107" width="10" height="24" rx="3" fill="#d97706"/>
+  <text x="476" y="117" font-size="12.5" font-weight="700" fill="#0f172a">平移块 t（3×1）</text>
+  <text x="476" y="134" font-size="11.5" fill="#64748b">描述原点位置；与 R 拼合后一次乘法完成旋转+平移</text>
+
+  <rect x="444" y="154" width="332" height="50" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+  <rect x="456" y="167" width="10" height="24" rx="3" fill="#64748b"/>
+  <text x="476" y="177" font-size="12.5" font-weight="700" fill="#0f172a">齐次补位行 [0, 0, 0, 1]</text>
+  <text x="476" y="194" font-size="11.5" fill="#64748b">点末尾补 1（受平移影响）；方向向量补 0（仅受旋转）</text>
+</svg>

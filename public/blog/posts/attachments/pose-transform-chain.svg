@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="机器人与工件坐标系链式变换闭环示意图">
+  <defs>
+    <marker id="arrChain" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+    </marker>
+    <marker id="arrWork" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="800" height="220" rx="8" fill="#f8fafd"/>
+
+  <!-- World node -->
+  <rect x="26" y="78" width="112" height="54" rx="8" fill="#0f172a"/>
+  <text x="82" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">世界坐标系</text>
+  <text x="82" y="121" text-anchor="middle" font-size="11.5" fill="#94a3b8">{W}</text>
+
+  <!-- Upper branch: Robot chain -->
+  <rect x="224" y="28" width="118" height="52" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="283" y="51" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">机器人基座</text>
+  <text x="283" y="69" text-anchor="middle" font-size="11" fill="#64748b">{Base}</text>
+
+  <rect x="434" y="28" width="118" height="52" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="493" y="51" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">末端法兰</text>
+  <text x="493" y="69" text-anchor="middle" font-size="11" fill="#64748b">{Flange}</text>
+
+  <rect x="644" y="28" width="130" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="709" y="51" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">工具中心点</text>
+  <text x="709" y="69" text-anchor="middle" font-size="11" fill="#1e40af">{TCP}</text>
+
+  <!-- Upper arrows -->
+  <path d="M 138 92 L 218 58" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrChain)"/>
+  <text x="174" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">T<tspan font-size="72%" dy="2.5">W,Base</tspan></text>
+
+  <line x1="342" y1="54" x2="426" y2="54" stroke="#2563eb" stroke-width="2" marker-end="url(#arrChain)"/>
+  <text x="386" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">T<tspan font-size="72%" dy="2.5">Base,Flange</tspan></text>
+  <text x="386" y="70" text-anchor="middle" font-size="10.5" fill="#64748b">（正运动学）</text>
+
+  <line x1="552" y1="54" x2="636" y2="54" stroke="#2563eb" stroke-width="2" marker-end="url(#arrChain)"/>
+  <text x="596" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">T<tspan font-size="72%" dy="2.5">Flange,TCP</tspan></text>
+  <text x="596" y="70" text-anchor="middle" font-size="10.5" fill="#64748b">（TCP 标定）</text>
+
+  <!-- Lower branch: Workpiece chain -->
+  <rect x="294" y="136" width="132" height="52" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <text x="360" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">工件坐标系</text>
+  <text x="360" y="177" text-anchor="middle" font-size="11" fill="#64748b">{Workpiece}</text>
+
+  <rect x="644" y="136" width="130" height="52" rx="8" fill="#fff8eb" stroke="#d97706" stroke-width="2"/>
+  <text x="709" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5b00">铺丝目标点</text>
+  <text x="709" y="177" text-anchor="middle" font-size="11" fill="#9a5b00">{Target}</text>
+
+  <!-- Lower arrows -->
+  <path d="M 138 118 L 288 158" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrWork)"/>
+  <text x="206" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">T<tspan font-size="72%" dy="2.5">W,Workpiece</tspan></text>
+  <text x="206" y="177" text-anchor="middle" font-size="10.5" fill="#64748b">（工件标定）</text>
+
+  <line x1="426" y1="162" x2="636" y2="162" stroke="#d97706" stroke-width="2" marker-end="url(#arrWork)"/>
+  <text x="534" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">T<tspan font-size="72%" dy="2.5">Workpiece,Target</tspan></text>
+  <text x="534" y="178" text-anchor="middle" font-size="10.5" fill="#64748b">（CAD 轨迹规划）</text>
+
+  <!-- Target alignment dashed line -->
+  <line x1="709" y1="84" x2="709" y2="132" stroke="#157347" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="752" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#157347">对齐重合</text>
+</svg>

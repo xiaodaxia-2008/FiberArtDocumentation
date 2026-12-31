@@ -12,6 +12,36 @@ template: splash
   </header>
 
   <div class="fa-blog-grid">
+    <a class="fa-blog-card" href="/blog/posts/fiberart-forward-kinematics/">
+      <div class="fa-blog-meta">
+        <span>2026-12-31</span>
+        <span class="fa-tag">Kinematics</span>
+        <span class="fa-tag">DH Parameters</span>
+      </div>
+      <h2>Robot Forward Kinematics: DH Parameters, 6-Axis Arm &amp; Gantry Machine (中文)</h2>
+      <p>Forward kinematics via 4×4 homogeneous matrix multiplication, illustrated with a 6-axis serial robot (standard DH) and a 6-DOF gantry machine (XYZ-ABC).</p>
+      <span class="fa-card-link">Read article <b aria-hidden="true">→</b></span>
+    </a>
+    <a class="fa-blog-card" href="/blog/posts/fiberart-pose-transformations/">
+      <div class="fa-blog-meta">
+        <span>2026-12-31</span>
+        <span class="fa-tag">Transforms</span>
+        <span class="fa-tag">Homogeneous Matrix</span>
+      </div>
+      <h2>3D Pose Transformations: 4×4 Matrices, Left vs. Right Multiplication (中文)</h2>
+      <p>4×4 homogeneous transformation matrices, analytical inversion, coordinate frame chains, left (fixed-frame) vs. right (local-frame) multiplication, and robot applications.</p>
+      <span class="fa-card-link">Read article <b aria-hidden="true">→</b></span>
+    </a>
+    <a class="fa-blog-card" href="/blog/posts/fiberart-pose-representations/">
+      <div class="fa-blog-meta">
+        <span>2026-12-31</span>
+        <span class="fa-tag">Pose</span>
+        <span class="fa-tag">Euler Angles</span>
+      </div>
+      <h2>3D Pose Representations and Format Conversions (中文)</h2>
+      <p>Overview of 3D translation and rotation representations (rotation matrix, Euler angles, axis-angle, quaternion), conversion relationships, and industrial robot conventions.</p>
+      <span class="fa-card-link">Read article <b aria-hidden="true">→</b></span>
+    </a>
     <a class="fa-blog-card" href="/blog/posts/fiberart-positioner-axis-calibration/">
       <div class="fa-blog-meta">
         <span>2026-12-31</span>

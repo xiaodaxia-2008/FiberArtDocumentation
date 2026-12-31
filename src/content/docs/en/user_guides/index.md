@@ -12,7 +12,7 @@ This documentation provides guidance for using the `FiberArt` software. Users ar
 
 | Applicable version | Last updated |
 | --- | --- |
-| FiberArt **v0.26.1** | **2026-12-31** |
+| FiberArt **v0.26.2** | **2026-12-31** |
 
 :::caution[Version differences]
 Other versions may have different interfaces. Please [contact us](mailto:fiberart@myshawn.com) if you find discrepancies.

@@ -91,7 +91,7 @@ template: splash
   </div>
 </div>
 
-<div class="fa-modal-backdrop" id="fa-pw-modal" role="dialog" aria-modal="true" aria-labelledby="fa-pw-title" hidden>
+<div class="fa-modal-backdrop not-content" id="fa-pw-modal" role="dialog" aria-modal="true" aria-labelledby="fa-pw-title" hidden>
   <form class="fa-modal" id="fa-pw-form">
     <h3 id="fa-pw-title">Enter Download Password</h3>
     <p>Enter this week's download password (sent in your trial approval email) to start downloading.</p>

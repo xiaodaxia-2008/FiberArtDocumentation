@@ -5,26 +5,31 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run build:mermaid && astro build",
-    "build:mermaid": "esbuild src/scripts/mermaid-init.js --bundle --splitting --format=esm --outdir=public/scripts --entry-names=mermaid-init --chunk-names=chunks/[name]-[hash]",
+    "build": "npm run build:mermaid && npm run build:3d && astro build",
+    "build:mermaid": "esbuild src/scripts/mermaid-init.js --bundle --splitting --minify --format=esm --outdir=public/scripts --entry-names=mermaid-init --chunk-names=chunks/[name]-[hash]",
+    "build:3d": "esbuild src/scripts/pose-converter-3d.js src/scripts/pose-transform-lab-3d.js src/scripts/fk-robots-3d.js --bundle --splitting --minify --format=esm --outdir=public/scripts --chunk-names=chunks/[name]-[hash]",
     "preview": "astro preview",
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.10",
-    "@astrojs/sitemap": "^3.7.7",
-    "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.14",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.5",
     "katex": "^0.19.1",
     "mermaid": "^12.4.1",
     "rehype-katex": "^7.0.1",
     "remark-heading-id": "^1.0.1",
     "remark-math": "^6.0.0",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "three": "^0.175.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "esbuild": "^0.28.2",
     "typescript": "^6.0.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

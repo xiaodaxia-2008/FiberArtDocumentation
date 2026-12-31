@@ -22,7 +22,7 @@ The default pose format is `EulerIntrinsicXYZ`. To use one representation consis
 
 ## Calibration Tools
 
-FiberArt provides three calibration tools under **Functions → Calibration**. For detailed mathematical principles, sampling requirements, step-by-step instructions, and troubleshooting, refer to the following technical sharing articles (currently in Chinese):
+FiberArt provides three calibration tools under **Functions → Calibration**. All three use the same calibration panel layout: choose the associated robot at the top, edit the point table in the middle (current data can be read with one click), and read the calibration result, pose, and error metrics in the read-only area at the bottom. TCP and workpiece pose calibration show the RMS and maximum error in mm; positioner calibration shows the plane, radius, and angle RMS residuals. If the RMS or maximum error is large, check the accuracy of the sampled points and that units and frames match, remove outliers, and recompute. For detailed mathematical principles, sampling requirements, step-by-step instructions, and troubleshooting, refer to the following technical sharing articles (currently in Chinese):
 
 - [TCP Calibration Principle & FiberArt Usage Guide (中文)](/blog/posts/fiberart-tcp-calibration/): Pivot calibration for tool-center-point translation in the flange frame, with one-click world-frame flange pose reading and a modal pose editor table.
 - [Positioner Calibration Principle & FiberArt Usage Guide (中文)](/blog/posts/fiberart-positioner-axis-calibration/): 3D circle fitting and flange-face projection for single-axis rotary positioners (rotation axis, positive direction, and flange face center), with one-click sampling and apply-to-positioner support.

@@ -40,9 +40,9 @@ Click **Start simulation** to calculate the trajectories using your devices and 
 
 The export area on the same tab contains:
 
-- **Post Script**: select an installed `.py` post-processing script or `.jinja` template;
+- **Post Script**: select an installed `.jinja` template, `.lua` LuaJIT script, or `.py` post-processing script (when the build enables Python);
 - **Browse Online** opens the catalog with post-processor names, versions, and supported FiberArt versions. Select a compatible entry and click **Install**, then click **Use** to select that version in the panel. The catalog marks incompatible entries. Use **Remove** in the catalog to uninstall an online version.
-- **Install**: choose a `.py` or `.jinja` post-processing script, copy it into the software post-processor directory, and add it to the combo box; if a script with the same name already exists, you are asked to confirm before it is overwritten;
+- **Install**: choose a `.jinja`, `.lua`, or `.py` post-processing script, copy it into the software post-processor directory, and add it to the combo box; if a script with the same name already exists, you are asked to confirm before it is overwritten;
 - **Edit**: open the selected local post-processing script in an editing dialog and modify it directly; `.jinja` templates support Jinja syntax highlighting for easier authoring and review;
 - **Delete**: delete the selected local post-processing script; after confirmation the file is removed from disk and from the combo box;
 - **Export Path**: enter the program output path, or click **Select** to open a save-file dialog; changing the post script or trajectory list updates the default filename from the trajectory names and script suffix;
@@ -52,6 +52,14 @@ The export area on the same tab contains:
 - **Export**: solve the kinematics for the trajectories in the list and invoke the selected post-processor.
 
 During export, waypoint poses are transformed into the reference-node frame. If a robot has a TCP, the TCP information is included in the export data. The first and last waypoints of each trajectory receive trajectory-start and trajectory-end markers so templates can identify trajectory segments. Verify the devices, trajectories, reference node, post script, and export path before exporting.
+
+### Lua Post-Processors
+
+The Post Script combo box also accepts `.lua` scripts (LuaJIT). A script runs in a sandbox and may return a single string for one file, or `{ files = { [relative path] = content }, main_file = "...", subfolder = "..." }` for a multi-file program.
+
+A script can call `fa.prompt(title, fields)` to open a parameter dialog during export. Fields support string, integer, number, boolean, and enum types with defaults, ranges, decimal places, and enum options; the dialog remembers the last values entered for the same script. Cancelling makes the script receive `nil`; if the script then returns `nil`, the export is cancelled.
+
+The bundled `Siemens840D_XOut.lua` demonstrates parameter prompts and multi-file Siemens 840D sl CCXOUT output. The script API, field definitions, and output contract are described in [Post-processing](/en/advanced/post_process/).
 
 ## Kinematics Setting
 
@@ -101,7 +109,7 @@ See [Multi-axis Linkage System Kinematics Settings](/en/advanced/kinematics/) fo
 
 ## Custom positioner angles
 
-Select **RuleBased → Positioner → CustomFunction**, then **Edit Custom Function**. Click **Apply** to save the script to the current trajectory. This disables the alignment/fixed-angle fields. See [Lua positioner control](/en/advanced/positioner_lua/) for units, callback inputs and rounded-end transitions. This addition is not included in v0.25.0.
+Select **RuleBased → Positioner → CustomFunction**, then **Edit Custom Function**. Click **Apply** to save the script to the current trajectory. This disables the alignment/fixed-angle fields. See [Lua positioner control](/en/advanced/positioner_lua/) for units, callback inputs and rounded-end transitions.
 
 ## Joint and Cartesian jogging
 

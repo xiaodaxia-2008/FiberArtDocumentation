@@ -4,31 +4,17 @@ description: Reference for the FiberArt Ply Properties panel covering parameters
 comments: true
 ---
 
-Find the ply node you want to modify in the scene tree and double-click to open its property panel. The panel contains seven pages: **Parameters and Path**, **Export Ply Shape**, **Coverage Analysis**, **Steering Radius**, **Layup Angle**, **Roller Deformation**, and **Query**.
+Find the ply node you want to modify in the scene tree and double-click to open its property panel. The panel is made of collapsible sections: **Ply Parameters**, **Export Ply Shape**, **Coverage Analysis**, **Steering Radius**, **Layup Angle**, **Roller Deformation**, **Query**, and **Properties**.
 
-## Parameters and Path
+## Ply Parameters
 
-### Link Path Policy
+The ply parameter editor is embedded directly in the property panel; see [Ply Planning Parameters](/en/user_guides/plan_parameters/) for the complete reference. It includes:
 
-Selects how the transition path between two adjacent placement paths is generated. Nine strategies are available, see [Path Linking Strategy](/en/user_guides/plan_parameters/#link-path-policy):
+- Link Path Policy and Next Layer Link Path Policy, see [Path Linking Strategy](/en/user_guides/plan_parameters/#link-path-policy);
+- Envelope Node, set when a link policy uses the envelope;
+- post-processing parameters such as Restart Mode and Pre-Feed Ratio.
 
-- Straight
-- StraightJointSpace
-- OffsetShortestPathOnLayupSurface
-- OffsetProjectedPathOnLayupSurface
-- ShortestPathOnEnvelope
-- ProjectedPathOnEnvelope
-- ReverseCurrentHeadPath
-- ReverseNextHeadPath
-- ReverseNextHeadPathJointSpaceLink
-
-### Set Envelope
-
-When the linking strategy is set to **ShortestPathOnEnvelope** or **ProjectedPathOnEnvelope**, click `Set Envelope` and pick an envelope node from the scene tree. If the envelope node is modified, you need to set it again.
-
-### Modify More Ply Parameters
-
-Opens the ply's own independent planning parameter editor, see [How to Modify Ply Parameters](/en/user_guides/plan_parameters/#how-to-modify-ply-parameters).
+Parameters are grouped in collapsible sections and some fields appear only for the relevant options. The context menu offers **Save**, **Reset**, **Import**, **Export**, **ExpandAll**, **CollapseAll**, and **Reset to Inherit**. When the ply belongs to a laminate, gray values are inherited from the laminate and can be restored with **Reset to Inherit** after editing.
 
 ## Export Ply Shape
 
@@ -38,14 +24,16 @@ Click `Export As` to export the ply shape to a file. Supported formats are `gltf
 
 ## Coverage Analysis
 
-Statistics on the percentage of the placement area covered by the ply, as well as the ply's area, length, etc.
+Reports how the ply covers the placement area. Click `Analyze` to output:
 
-- Sample Points: The number of random sampling points used for statistics within the placement area, range 1000-1000000, step 1000, default 10000.
-- Click `Analyze` to output:
-    - Layup Percentage: The percentage of the placement area covered by the ply;
-    - Area of Surface: The surface area of the placement area;
-    - Area of Ply: The total area of all tows in the ply;
-    - Length of Ply: The total length of all tows in the ply.
+- Layup Percentage: The percentage of the placement area covered by the ply;
+- Gap: The percentage and area (m²) not covered by the ply;
+- Overlap: The percentage and area (m²) where tows overlap;
+- Area of Surface: The surface area of the placement area (m²);
+- Area of Ply: The total area of all tows in the ply (m²);
+- Length of Ply: The total length of all tows in the ply (m).
+
+When `show gaps/overlaps` is checked, the analysis also creates a `<ply name>|CoverageDefects` group in the scene tree containing **Gaps** (cyan) and **Overlaps** (red) mesh nodes, so defects can be located in the 3D view. Coverage is computed from course contours and the per-face index, so it supports multi-region and holed placement areas and no longer needs sample points.
 
 ## Steering Radius
 

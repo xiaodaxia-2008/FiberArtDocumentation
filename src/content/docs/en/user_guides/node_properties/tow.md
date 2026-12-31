@@ -46,3 +46,19 @@ The display properties of a tow node can be edited in the scene-tree property ed
 A tow node also supports the following actions:
 
 - Extract Left Boundary Curve / Extract Center Curve / Extract Right Boundary Curve: Extracts the tow's left boundary line, centerline, or right boundary line as an independent curve node.
+
+## Mesh Curve Offset
+
+The extracted left boundary, centerline, and right boundary are curve nodes on the mesh surface. With such a curve node selected, the **Offset** section of its property panel can generate offset curves:
+
+- Count: how many offset curves to generate;
+- Distance: spacing between adjacent offset curves; negative values offset left and positive values offset right;
+- Algorithm:
+    - Wavefront (default): propagates a geodesic wavefront across the surface; suited to dense meshes and complex boundaries and faster on dense meshes. All result branches are added to the scene;
+    - Directional Geodesic: traces the geodesic in the given direction and generates one curve per distance;
+- Remove Global Self-Intersections: available for Wavefront only; removes global self-intersections from the result;
+- Click `Offset` to create the curve nodes, named `<original curve>|Offset<distance>`.
+
+:::note
+Wavefront can produce several curves when the offset branches; Directional Geodesic produces exactly one curve per distance, which keeps a one-to-one correspondence.
+:::

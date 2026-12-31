@@ -22,6 +22,8 @@ comments: true
 - New Planner: Constructs a new planner based on given parameters such as the planning algorithm, trajectory angle, reference direction, reference point, boundary, guide curves, etc. Any changes to these parameters require creating a new planner for them to take effect.
 - Modify Ply Parameters: After creating a planner, you can modify the ply planning parameters of the corresponding ply. Refer to [How to Modify Ply Parameters](/en/user_guides/plan_parameters/#how-to-modify-ply-parameters).
 
+Boundaries, region points, guide curves, and seams are managed in the tabs below the parameter area: **Boundary** can hold several closed boundaries, **Region Points** provides start points for additional disconnected layup regions, **Guide Curve** can hold several curves, and **Seam** can be set or reset.
+
 ## Explanation of Some Terms
 
 To help users understand how to select an appropriate planning algorithm, some simple explanations of relevant concepts are provided.
@@ -108,6 +110,81 @@ With the above concepts in mind, different planning algorithms are simply differ
 - Natural Curve - Parallel Offset
 
 ![NaturalParallel](/user_guides/images/natural_parallel.png)
+
+## Multi-Region Plies
+
+A single ply can cover several disconnected layup regions:
+
+- Add one or more closed boundary curves in the **Boundary** tab to define the layup regions;
+- In the **Region Points** tab, click **Add** and pick a point node inside an additional region to provide its start point; use **Delete** or **Delete All** to manage the list;
+- The main reference point serves the first region and the extra reference points serve the rest. An extra reference point should lie inside its region, otherwise that region may not be planned correctly.
+
+After planning, courses from all regions belong to the same ply, so coverage, steering radius, and layup angle can be inspected together in the ply properties.
+
+## Batch Ply Planning
+
+The Batch Ply Planner panel plans many plies of one laminate at once and can import a stacking sequence from CATIA Composites Design (CPD) data. Open it by:
+
+- clicking **Batch Plan...** in the Ply Planner, which carries the current laminate, planning algorithm, layup surface, reference point, boundaries, guide curves, and seam into the panel; or
+- choosing **Batch Ply Planner** in the **Plugins** menu; the panel opens as a dockable window that can be docked anywhere.
+
+### Laminate and Shared Geometry
+
+- **Target Laminate**: enter the name of an existing laminate, or click **Use Selected** to pick a node in the scene tree; leave it empty to create a new laminate;
+- **Plan Algorithm**, **Layup Surface**, **Shared RefPoint**: the same as in the normal planner. The layup surface can be a mesh or a CAD face/shell; the reference point is optional and defaults to the surface center;
+- **Shared Boundaries / Shared Guide Curves**: used by every ply row that does not override them;
+- **Clear existing plies before planning**: remove existing plies from the target laminate first;
+- **Stop on first failure**: stop planning the remaining plies when one ply fails.
+
+### Ply Table
+
+Each row is one ply, with columns **Plan** (whether to plan the row), **Ply Name**, **Angle (°)**, **Offset**, **Boundaries**, **RefPoint**, and **Status**.
+
+- Use **Add Ply**, **Remove**, **Up**, and **Down** to manage rows;
+- With rows selected, **Add Row Boundaries** uses the selected closed scene curves as boundary overrides for those rows (multiple curves are supported), and **Inherit Boundaries** restores the shared boundaries;
+- **Set Row RefPoint** overrides the reference point of the selected rows with the currently selected point node, and **Inherit RefPoint** restores the shared reference point;
+- `<Inherited>` in the Boundaries or RefPoint column means the shared geometry is used.
+
+### Stacking Sequence Generator
+
+Enter an expression such as `[0/45/-45/90]s`, `(0/90)_2`, or `0, 45, -45, 90` in **Sequence** to preview the expanded ply angles. Click **Replace Table** to replace the table with the result, or **Append** to add it after the existing rows. Grouped repeats, symmetric laminates with `s`, and an odd symmetric center ply with `*` are supported.
+
+### Boundary Drop-off (Staggering)
+
+When **Enable Boundary Drop-off** is checked, a stepped boundary offset is computed for each ply from a rule (positive values shrink the layup region inward):
+
+- **Mode**: **Whole Boundary** offsets the entire closed boundary; **Limit Curves (Partial)** offsets selected open limit curves and clips the base boundary, and requires at least one valid curve in **Limit Curves**;
+- **Order**: **Bottom-Up (Outer Largest)**, **Top-Down (Top Largest)**, **Symmetric (Cover Plies)**, or **Custom (Table Only)**;
+- **Step Distance**: distance between consecutive drop-off steps; with **Use Ramp Slope (1:N)** the step is computed from the ramp slope multiplied by the **Ply Thickness**, and the effective step is shown in the panel;
+- **Start Offset**: initial offset of the first dropped ply;
+- **Bottom Cover / Top Cover**: number of full-size plies kept at the bottom/top of the stack;
+- **Group Size**: number of consecutive plies sharing one drop-off step;
+- **Interior Holes**: **Keep Fixed** or **Offset Outward**;
+- **Corner Join**: **Round (Geodesic)** or **Miter**;
+- **Reset Row Offsets**: clear manual offset overrides and repopulate the table from the rule;
+- **Generate && Preview Contours**: compute all drop-off contours and add them to the scene tree for 3D preview; **Clear Preview** removes the generated contour nodes.
+
+The **Offset** cell of a row can be double-clicked to override the rule value; clear the text to inherit the rule again. The preview only generates contours and does not modify the plies.
+
+### Start Batch Planning
+
+Click **Start Batch Planning** to create the plies in table order and plan their courses. The progress bar and status label show the current ply, angle, and succeeded/failed counts; click **Stop** to interrupt. Completed plies stay in the target laminate, and failed rows show the reason in the Status column.
+
+### CATIA CPD Import
+
+The top of the panel can import plies from CATIA Composites Design (CPD) data on Windows:
+
+- **Import CATIA CPD (Active)**: read the CPD stacking data and geometry of the active CATIA PartDocument through COM;
+- **Import CATIA CPD (.CATPart)**: choose a `.CATPart` file; a running CATIA instance is reused, otherwise CATIA is started silently in the background;
+- Only the referenced layup surface, ply contours, and guide curves are exported to STEP through a temporary CATIA part and imported into the current FiberArt document;
+- After import, choose the plies group to plan in the **CATIA CPD Plies Group** combo box (shown when there are several groups); the table is filled with ply names, angles, boundaries, and reference points;
+- Informational messages appear in **CATIA CPD Import Warnings**; failures appear in **CATIA CPD Import Failed** with the reason.
+
+:::note
+CATIA CPD import requires CATIA to be installed and runnable on the machine (Windows COM). It imports only the geometry referenced by the CPD definition, not the whole CATIA model.
+:::
+
+The current plan can be stored with **Save JSON** and restored later with **Load JSON**.
 
 ## Courses on rotational parts
 

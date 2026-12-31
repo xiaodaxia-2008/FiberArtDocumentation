@@ -72,3 +72,4 @@ Used to set the style for highlighting a node when it is selected by the mouse o
 ## Update
 
 - Update Channel: Selects the version channel used for update checks. `Stable` is the official release channel, `Beta` is the pre-release channel.
+- Update Notes: Release notes in the update dialog are shown as rich text and may include optional notices.

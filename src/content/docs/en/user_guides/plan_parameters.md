@@ -88,7 +88,7 @@ Computes the shortest path between the two endpoints on the envelope.
 
 Projects the endpoints onto the envelope and connects them with a line projected back onto the envelope.
 
-Before using an envelope strategy, you must click `Set Envelope` in the ply property panel and pick an envelope node from the scene tree; if the envelope node is modified, you need to set it again.
+Before using an envelope strategy, choose an envelope node in **Post Processing → Envelope Node** of the ply parameter editor; if the envelope node is modified, set it again.
 
 ### ReverseCurrentHeadPath
 
@@ -125,7 +125,7 @@ Using bidirectional placement can improve efficiency, but the placement equipmen
 ## Parameter Descriptions
 
 :::note
-Units for length in FiberArt are unified as **meters (m)**.
+Parameters are stored internally in meters (m) and radians; length and angle editors in the parameter panel follow the unit settings in the status bar (millimeters and degrees by default) and show the current unit next to the field.
 :::
 
 ### Material
@@ -179,18 +179,33 @@ Units for length in FiberArt are unified as **meters (m)**.
 Theoretically, adjacent courses are right next to each other, but introducing a small gap helps implement different overlap strategies. This gap is usually small enough (e.g., 0.1mm) that it won't cause defects in the actual layup.
 :::
 
-- Guide Curve Fixed Angle Step: The distance between sampling points on the guide curve.
+- Guide Curve Algorithm: How local fiber directions are blended when several guide curves exist; **Weighted** (default) weights by distance, while **Nearest** follows the nearest guide curve.
+- Guide Curve as IRC: With a single guide curve, use it directly as the initial reference curve.
+- Guide Curve Min Weight / Guide Curve Max Weight: Lower and upper weight limits for distant/nearby guide curves in the weighted algorithm.
 - Trimming New Course with Left Boundary: Whether to calculate the intersection points between the newly planned ply course and the left boundary of the ply. If it's certain there are no intersection points, this can be set to false to speed up calculations.
 - Trimming New Course with Right Boundary: Whether to calculate the intersection points between the newly planned ply course and the right boundary of the ply.
-- Show Reference Line for Each Course: During planning, display the reference centerline of each prepreg course in real-time.
-- Show Reference Line for Each Tow: During planning, display the reference lines for the boundaries and centerline of each prepreg tow in real-time.
+- Planned Course Trim Mode: How a candidate tow segment is tested against already planned courses:
+    - Course Coverage (default): intersect with the closed outer contours of planned courses and classify by the per-face course index; supports multiple regions and complex contours.
+    - Boundary Orientation (15 Samples): intersect with the open left/right ply boundaries and classify with 15 orientation samples.
+- Show Reference Curve for Each Course: During planning, display the reference centerline of each prepreg course in real-time.
+- Show Reference Curve for Each Tow: During planning, display the reference lines for the boundaries and centerline of each prepreg tow in real-time.
 
-### Post-processing Parameters
-- Path Linking Strategy: Refer to [Path Linking Strategy](#link-path-policy). This parameter is set in the ply's attribute interface.
+### Post-processing
+
+These parameters live in the **Post Processing** group of the ply parameter editor. Groups are collapsible and some fields appear only for the relevant options.
+
+- Link Path Policy: Transition strategy between adjacent courses of the same ply, see [Path Linking Strategy](#link-path-policy).
+- Next Layer Link Path Policy: Transition strategy between the last course of one ply and the first course of the next ply.
+- Envelope Node: Scene node required when a link policy uses the envelope; set it again after the envelope node is modified.
 - Transverse Layup Direction: Whether to place from left to right or right to left when generating a transition path.
 - Longitudinal Layup Direction: Whether to reverse the planned placement path direction.
-- **Restart Speed** is the TCP linear speed in the restart region, in m/s.
+- Restart Mode: How restart feed is delivered at course start:
+    - Dynamic (default): the head keeps moving while feeding and the pre-feed distance is ignored;
+    - Stationary: the head stops at course start and pre-feeds up to the pre-feed ratio at the restart speed; the remainder is fed while moving;
+    - Transit Pre-Feed: the pre-feed is delivered preferentially along the preceding continuous linear transit (link and approach segments), capped by the restart speed; any remainder is fed while stationary at course start and the rest while moving.
+- **Restart Speed** is the TCP linear speed in the restart region (3-6, 7-9), in m/s, and the upper limit for the feed speed during pre-feed.
 - **Restart Speed Ratio** is the feed motor's linear speed divided by TCP path speed. The editor accepts 1% to 100%, with a default of 100%. For example, a calibrated feed distance of 100 mm at 80% requires about 125 mm of TCP travel before the ply boundary. Export again after changing the ratio to recalculate the restart, contact, and ramp positions.
+- **Pre-Feed Ratio** is the maximum fraction of each channel's restart distance fed before the moving restart, 0% to 100%, default 80%. It is shown and effective only in **Stationary** or **Transit Pre-Feed** mode; there is no separate pre-feed speed parameter.
 - Open reference curves extrapolate restart points and ramp pivots along the endpoint tangent. On closed reference curves, the restart advance must fit within one lap. Restart intervals for adjacent segments on the same channel must stay separate.
 - Placement Speed: The linear speed of the placement head during normal placement, m/s;
 - Idle Speed: The linear speed of the placement head during transition trajectories, m/s;
@@ -217,8 +232,9 @@ The following parameters are either infrequently used or not recommended for mod
 - 2D Path Intersection Accuracy: Calculation accuracy for the intersection points of two planar paths.
 - Minimum Distance between Adjacent Intersections: The minimum distance between two adjacent intersection points; below this value, they are considered identical. Setting this value reasonably can improve planning accuracy.
 - Minimum Length of Intersecting Curves: When two curves intersect, they are subdivided; this is the minimum length of the subdivided curves.
-- Reference Line Calculation Step: Sampling step on the existing boundary when calculating the reference line.
+- Reference Line Step: Sampling step on the existing boundary when calculating the reference line.
 - Initial Reference Line Max Length: The maximum length of the initial reference line. If the reference line is found not to extend out of the boundary, this value can be increased.
+- Crop Reference Curve: When on (default), pre-crop the reference curve against the ply boundaries before offsetting; when off, keep the full reference curve and still trim individual tows against the ply boundaries.
 - Orthogonal Curve Algorithm: Method for calculating a curve at a point on a curve within a surface that is orthogonal to (perpendicular to) the tangent direction at that point:
     * TracingGeodesic: Natural curve method.
     * FixedAngleGeodesic: Fixed angle method.
@@ -226,25 +242,41 @@ The following parameters are either infrequently used or not recommended for mod
 
 - 3D Path Intersection Algorithm: Method for calculating intersections of curves within a surface:
     - Project: Projection calculation.
+    - Project AABB Test: Projection calculation accelerated with bounding boxes.
     - Direct: Direct calculation.
+    - Direct AABB Test: Direct calculation accelerated with bounding boxes.
+    - Intrinsic Face (default): Intersect directly in the local coordinates of mesh triangles, without global parameterization.
 
 - Curve Offset Step: Interval of sampling points during curve offsetting.
 - Max Extension after Offset: The maximum extension length at both ends after curve offsetting.
 - Max Single Offset Distance: The maximum offset amount along the orthogonal curve in one pass; using a smaller value can avoid self-intersection problems in the offset curve.
-- Max Orthogonal Curve Length during Reference Line Calculation: The maximum length of the orthogonal curve when calculating the next reference line, in units of the width of one course of tows.
+- Max Orthogonal Curve Length: The maximum length of the orthogonal curve when calculating the next reference line, in units of the width of one course of tows.
 
 ## How to Modify Ply Parameters {#how-to-modify-ply-parameters}
 
-Each individual ply saves its own independent set of parameters. To modify a ply's parameters:
+The ply parameter editor is embedded directly in the node property panel and no longer opens separately:
 
-- Right-click the ply in the scene tree and select "Node Operation/Modify Parameters" from the popup menu.
-- Double-click the ply to open its attribute panel. On the **Parameters and Path** page, click **Modify More Parameters** to edit in the popup interface.
-- If planning is in progress, you can also click the **Modify Ply Parameters** button in the planner.
+- Double-click a ply node in the scene tree and open the **Ply Parameters** group; it is expanded by default and divided into collapsible subgroups for Material, Placement Head, Planner, Post Processing, and Advanced Parameters.
+- Double-click a laminate node; its property panel contains the same **Ply Parameters** group, which edits the shared parameters of the whole laminate.
+- You can also right-click a ply and choose "Node Operation/Modify Parameters", or click **Modify Ply Parameters** in the planner, to reach the same editor.
 
-The title bar of the ply parameter editing interface will display which ply the current parameters belong to. If there is no ply, it shows that the **Default Ply Parameters** are being edited.
+When there are many fields, use **ExpandAll** / **CollapseAll** in the context menu. The context menu also offers **Save**, **Reset**, **Import**, and **Export**:
 
-When creating a new ply, it copies a set of parameters from the current ply parameter editor.
+- **Save** stores the current effective parameters as user defaults (`Parameters/PlyParametersUser.json`) for new plies; edits are applied to the current node immediately;
+- **Reset** clears all overrides and restores inheritance when the ply belongs to a laminate, otherwise it restores the built-in defaults;
+- **Import/Export** exchange parameter sets as JSON files.
 
-## 0.21.x Notes
+## Parameter Inheritance
+
+A laminate stores a complete set of shared parameters, and its plies inherit them by default:
+
+- Inherited values are shown in gray in the ply property panel. Editing a field makes it an override of that ply: the color returns to normal and a **Reset to Inherit** button appears;
+- Click **Reset to Inherit** next to a field, or choose **Reset to Inherit** in the context menu, to clear the overrides of a group;
+- Editing parameters in the laminate property panel immediately affects every ply that has not overridden that field; plies with overrides keep their own values;
+- A ply that is not inside a laminate takes its parameters directly from the built-in defaults and has no inheritance.
+
+Inheritance lets all plies of one laminate share material, head, post-processing, and advanced parameters while only individual plies override differences such as angle or boundary.
+
+## Notes
 
 The planner supports step-by-step computation to the left or right and stopping after the current course. This is useful for checking boundaries, gaps, and overlaps one course at a time. Recreate the planner and recompute after changing ply parameters or a variable-angle function; do not treat old courses as results for the new settings.

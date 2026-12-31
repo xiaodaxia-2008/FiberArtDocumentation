@@ -6,6 +6,11 @@ prev: false
 next: false
 ---
 
+## v0.26.2 (2026.12.31)
+
+- Fixed online post-processor catalog refresh failures caused by Gitee redirecting its raw URLs.
+- Added a Gitee (China)/GitHub (Global) source selector to the online post-processor library; script downloads fall back to the other source when the selected one fails.
+
 ## v0.26.1 (2026.12.31)
 
 - The online post-processor library now supports installing Lua script post-processors such as the Siemens 840D XOUT.

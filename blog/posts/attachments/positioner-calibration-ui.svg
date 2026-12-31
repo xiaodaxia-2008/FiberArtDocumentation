@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FiberArt 变位机标定面板界面示意图">
+  <rect x="8" y="8" width="784" height="424" rx="8" fill="#e9eef5" stroke="#94a3b8" stroke-width="1.6"/>
+  <rect x="8" y="8" width="784" height="28" rx="8" fill="#1e293b"/>
+  <rect x="8" y="24" width="784" height="12" fill="#1e293b"/>
+  <text x="22" y="26" font-size="12" font-weight="700" fill="#fff">FiberArt</text>
+
+  <!-- Menu bar -->
+  <rect x="8" y="36" width="784" height="26" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="53" font-size="12" fill="#334155">文件</text>
+  <text x="68" y="53" font-size="12" fill="#334155">模型</text>
+  <rect x="104" y="39" width="44" height="20" rx="3" fill="#dbeafe" stroke="#1a56db"/>
+  <text x="126" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#1a56db">功能</text>
+  <text x="164" y="53" font-size="12" fill="#334155">首选项</text>
+  <text x="218" y="53" font-size="12" fill="#334155">插件</text>
+  <text x="262" y="53" font-size="12" fill="#334155">帮助</text>
+
+  <!-- Dropdown -->
+  <rect x="104" y="62" width="108" height="46" rx="4" fill="#fff" stroke="#94a3b8"/>
+  <rect x="108" y="82" width="100" height="22" rx="3" fill="#dbeafe"/>
+  <text x="118" y="97" font-size="11.5" font-weight="700" fill="#1a56db">标定       ▸</text>
+
+  <rect x="212" y="80" width="144" height="72" rx="4" fill="#fff" stroke="#94a3b8"/>
+  <text x="224" y="97" font-size="11.5" fill="#475569">工件位姿标定</text>
+  <text x="224" y="117" font-size="11.5" fill="#475569">TCP 标定</text>
+  <rect x="216" y="125" width="136" height="22" rx="3" fill="#1a56db"/>
+  <text x="284" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">变位机标定</text>
+
+  <!-- 3D view placeholder -->
+  <rect x="20" y="168" width="388" height="226" rx="6" fill="#fff" stroke="#cbd5e1"/>
+  <text x="214" y="280" text-anchor="middle" font-size="13.5" fill="#94a3b8">3D 视图区（应用后变位机实时对齐）</text>
+
+  <!-- Connector -->
+  <path d="M356,136 L414,136 L414,86 L426,86" fill="none" stroke="#1a56db" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+  <!-- Right dock panel -->
+  <rect x="428" y="70" width="352" height="324" rx="6" fill="#fff" stroke="#1a56db" stroke-width="1.8"/>
+  <rect x="428" y="70" width="352" height="26" rx="5" fill="#1a56db"/>
+  <rect x="428" y="84" width="352" height="12" fill="#1a56db"/>
+  <text x="440" y="87" font-size="12" font-weight="700" fill="#fff">变位机标定</text>
+
+  <!-- Device selectors -->
+  <text x="438" y="113" font-size="10.5" fill="#334155">机器人：</text>
+  <rect x="486" y="100" width="282" height="18" rx="3" fill="#fff" stroke="#94a3b8"/>
+  <text x="494" y="113" font-size="10" fill="#0f172a">KUKA_KR210</text>
+  <text x="438" y="135" font-size="10.5" fill="#334155">变位机：</text>
+  <rect x="486" y="122" width="282" height="18" rx="3" fill="#fff" stroke="#94a3b8"/>
+  <text x="494" y="135" font-size="10" fill="#0f172a">Rotary_Table</text>
+
+  <!-- Sample table group -->
+  <rect x="438" y="146" width="332" height="106" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="446" y="160" font-size="10.5" font-weight="700" fill="#111827">标记点圆周采样</text>
+  <rect x="446" y="165" width="60" height="18" rx="3" fill="#eff4ff" stroke="#1a56db"/>
+  <text x="476" y="177" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1a56db">读取数据</text>
+  <rect x="510" y="165" width="42" height="18" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="531" y="177" text-anchor="middle" font-size="9.5" fill="#1e293b">粘贴</text>
+  <rect x="556" y="165" width="48" height="18" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="580" y="177" text-anchor="middle" font-size="9.5" fill="#1e293b">添加行</text>
+  <rect x="608" y="165" width="48" height="18" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="632" y="177" text-anchor="middle" font-size="9.5" fill="#1e293b">删除行</text>
+  <rect x="660" y="165" width="42" height="18" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="681" y="177" text-anchor="middle" font-size="9.5" fill="#1e293b">清空</text>
+
+  <rect x="446" y="187" width="316" height="58" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="446" y="187" width="316" height="17" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="486" y="199" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">X（mm）</text>
+  <text x="565" y="199" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">Y（mm）</text>
+  <text x="644" y="199" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">Z（mm）</text>
+  <text x="723" y="199" text-anchor="middle" font-size="9.2" font-weight="700" fill="#334155">角度（°）</text>
+  <text x="604" y="226" text-anchor="middle" font-size="9.5" fill="#64748b">一键同时读取机器人 TCP 世界坐标 + 变位机关节角度</text>
+
+  <!-- Flange face point group -->
+  <rect x="438" y="257" width="332" height="42" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="446" y="271" font-size="10" font-weight="700" fill="#111827">法兰端面点</text>
+  <rect x="446" y="275" width="76" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/>
+  <text x="484" y="288" text-anchor="middle" font-size="9" fill="#475569">X (mm)</text>
+  <rect x="526" y="275" width="76" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/>
+  <text x="564" y="288" text-anchor="middle" font-size="9" fill="#475569">Y (mm)</text>
+  <rect x="606" y="275" width="76" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/>
+  <text x="644" y="288" text-anchor="middle" font-size="9" fill="#475569">Z (mm)</text>
+  <rect x="688" y="275" width="74" height="19" rx="3" fill="#eff4ff" stroke="#1a56db"/>
+  <text x="725" y="288" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1a56db">读取 TCP</text>
+
+  <!-- Compute + Apply buttons -->
+  <rect x="438" y="305" width="162" height="24" rx="4" fill="#157347" stroke="#0f5c38"/>
+  <text x="519" y="321" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">计算</text>
+  <rect x="606" y="305" width="164" height="24" rx="4" fill="#1a56db" stroke="#1e40af"/>
+  <text x="688" y="321" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">应用到变位机</text>
+
+  <!-- Result textbox -->
+  <text x="438" y="343" font-size="10" font-weight="700" fill="#111827">结果：</text>
+  <rect x="438" y="348" width="332" height="39" rx="3" fill="#fff" stroke="#94a3b8"/>
+  <text x="446" y="363" font-size="9.2" font-family="Consolas, monospace" fill="#334155">端面中心 / 正方向轴线 / 拟合半径 / 残差 RMS</text>
+  <text x="446" y="379" font-size="9.2" fill="#157347">结果坐标系已复制到剪贴板。</text>
+
+  <!-- Status bar -->
+  <rect x="8" y="402" width="784" height="30" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="20" y="421" font-size="11.5" fill="#475569">就绪</text>
+  <rect x="614" y="407" width="166" height="20" rx="3" fill="#fff8eb" stroke="#c27803"/>
+  <text x="697" y="421" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5b00">全局单位设置（mm / m、°）</text>
+
+  <!-- Number tags -->
+  <circle cx="356" cy="126" r="9.5" fill="#b42318" stroke="#fff" stroke-width="1.5"/>
+  <text x="356" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+  <circle cx="732" cy="174" r="9.5" fill="#b42318" stroke="#fff" stroke-width="1.5"/>
+  <text x="732" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+  <circle cx="766" cy="268" r="9.5" fill="#b42318" stroke="#fff" stroke-width="1.5"/>
+  <text x="766" y="272" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+  <circle cx="588" cy="317" r="9.5" fill="#157347" stroke="#fff" stroke-width="1.5"/>
+  <text x="588" y="321" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+  <circle cx="758" cy="317" r="9.5" fill="#1a56db" stroke="#fff" stroke-width="1.5"/>
+  <text x="758" y="321" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">5</text>
+</svg>

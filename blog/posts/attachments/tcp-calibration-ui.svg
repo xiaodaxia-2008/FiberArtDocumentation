@@ -1,109 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 800 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FiberArt TCP 标定面板示意图">
-          <!-- Window -->
-          <rect x="8" y="8" width="784" height="374" rx="8" fill="#e9eef5" stroke="#94a3b8" stroke-width="1.6"/>
-          <rect x="8" y="8" width="784" height="28" rx="8" fill="#1e293b"/>
-          <rect x="8" y="24" width="784" height="12" fill="#1e293b"/>
-          <text x="22" y="26" font-size="12" font-weight="700" fill="#fff">FiberArt</text>
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FiberArt 新版 TCP 标定面板与弹窗编辑器示意图">
+  <rect x="8" y="8" width="784" height="384" rx="8" fill="#e9eef5" stroke="#94a3b8" stroke-width="1.6"/>
+  <rect x="8" y="8" width="784" height="28" rx="8" fill="#1e293b"/>
+  <rect x="8" y="24" width="784" height="12" fill="#1e293b"/>
+  <text x="22" y="26" font-size="12" font-weight="700" fill="#fff">FiberArt</text>
 
-          <!-- Menu bar -->
-          <rect x="8" y="36" width="784" height="26" fill="#f8fafc" stroke="#cbd5e1"/>
-          <text x="24" y="53" font-size="12" fill="#334155">文件</text>
-          <text x="68" y="53" font-size="12" fill="#334155">模型</text>
-          <rect x="104" y="39" width="44" height="20" rx="3" fill="#dbeafe" stroke="#1a56db"/>
-          <text x="126" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#1a56db">功能</text>
-          <text x="164" y="53" font-size="12" fill="#334155">首选项</text>
-          <text x="218" y="53" font-size="12" fill="#334155">插件</text>
-          <text x="262" y="53" font-size="12" fill="#334155">帮助</text>
+  <!-- Menu bar -->
+  <rect x="8" y="36" width="784" height="26" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="24" y="53" font-size="12" fill="#334155">文件</text>
+  <text x="68" y="53" font-size="12" fill="#334155">模型</text>
+  <rect x="104" y="39" width="44" height="20" rx="3" fill="#dbeafe" stroke="#1a56db"/>
+  <text x="126" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#1a56db">功能</text>
+  <text x="164" y="53" font-size="12" fill="#334155">首选项</text>
+  <text x="218" y="53" font-size="12" fill="#334155">插件</text>
+  <text x="262" y="53" font-size="12" fill="#334155">帮助</text>
 
-          <!-- Menu dropdown -->
-          <rect x="104" y="62" width="108" height="48" rx="4" fill="#fff" stroke="#94a3b8"/>
-          <text x="116" y="80" font-size="11.5" fill="#64748b">…</text>
-          <rect x="108" y="84" width="100" height="22" rx="3" fill="#dbeafe"/>
-          <text x="118" y="99" font-size="11.5" font-weight="700" fill="#1a56db">标定       ▸</text>
+  <!-- Dropdown -->
+  <rect x="104" y="62" width="108" height="46" rx="4" fill="#fff" stroke="#94a3b8"/>
+  <rect x="108" y="82" width="100" height="22" rx="3" fill="#dbeafe"/>
+  <text x="118" y="97" font-size="11.5" font-weight="700" fill="#1a56db">标定       ▸</text>
 
-          <rect x="212" y="82" width="132" height="52" rx="4" fill="#fff" stroke="#94a3b8"/>
-          <text x="224" y="100" font-size="11.5" fill="#475569">工件位姿标定</text>
-          <rect x="216" y="107" width="124" height="22" rx="3" fill="#1a56db"/>
-          <text x="278" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">TCP 标定</text>
+  <rect x="212" y="80" width="144" height="72" rx="4" fill="#fff" stroke="#94a3b8"/>
+  <text x="224" y="97" font-size="11.5" fill="#475569">工件位姿标定</text>
+  <rect x="216" y="103" width="136" height="22" rx="3" fill="#1a56db"/>
+  <text x="284" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">TCP 标定</text>
+  <text x="224" y="141" font-size="11.5" fill="#475569">变位机标定</text>
 
-          <!-- 3D view placeholder -->
-          <rect x="20" y="148" width="424" height="196" rx="6" fill="#fff" stroke="#cbd5e1"/>
-          <text x="232" y="250" text-anchor="middle" font-size="13.5" fill="#94a3b8">3D 视图区</text>
+  <!-- Popup Pose Editor Mockup in left area -->
+  <rect x="30" y="176" width="232" height="170" rx="7" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="30" y="176" width="232" height="24" rx="6" fill="#f1f5f9"/>
+  <rect x="30" y="189" width="232" height="11" fill="#f1f5f9"/>
+  <text x="42" y="192" font-size="11" font-weight="700" fill="#0f172a">编辑法兰位姿 1（双击行弹出）</text>
+  <rect x="42" y="208" width="98" height="19" rx="3" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="91" y="221" text-anchor="middle" font-size="10.5" fill="#334155">复制</text>
+  <rect x="150" y="208" width="100" height="19" rx="3" fill="#eff4ff" stroke="#1a56db"/>
+  <text x="200" y="221" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1a56db">粘贴</text>
+  <text x="42" y="246" font-size="10.5" fill="#334155">格式:</text>
+  <rect x="78" y="233" width="172" height="19" rx="3" fill="#fff" stroke="#94a3b8"/>
+  <text x="86" y="246" font-size="10.5" fill="#0f172a">库卡 ABC</text>
+  <text x="242" y="246" text-anchor="end" font-size="9.5" fill="#64748b">▼</text>
+  <text x="42" y="272" font-size="10.5" fill="#475569">X / Y / Z（随全局长度单位）</text>
+  <text x="42" y="292" font-size="10.5" fill="#475569">A / B / C（随全局角度单位）</text>
+  <text x="42" y="310" font-size="9.5" fill="#64748b">（已隐藏无关的参考坐标系行）</text>
+  <rect x="164" y="318" width="40" height="20" rx="3" fill="#1a56db"/>
+  <text x="184" y="332" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">确定</text>
+  <rect x="210" y="318" width="40" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="230" y="332" text-anchor="middle" font-size="10" fill="#334155">取消</text>
 
-          <!-- Connector -->
-          <path d="M344,118 L442,118 L442,92 L456,92" fill="none" stroke="#1a56db" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <!-- Arrow from popup to table -->
+  <path d="M262,238 L398,238" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>
 
-          <!-- Right dock panel -->
-          <rect x="458" y="70" width="322" height="274" rx="6" fill="#fff" stroke="#1a56db" stroke-width="1.8"/>
-          <rect x="458" y="70" width="322" height="26" rx="5" fill="#1a56db"/>
-          <rect x="458" y="84" width="322" height="12" fill="#1a56db"/>
-          <text x="470" y="87" font-size="12" font-weight="700" fill="#fff">TCP 标定</text>
+  <!-- Right dock panel: TCP Calibration -->
+  <rect x="404" y="70" width="376" height="284" rx="6" fill="#fff" stroke="#1a56db" stroke-width="1.8"/>
+  <rect x="404" y="70" width="376" height="26" rx="5" fill="#1a56db"/>
+  <rect x="404" y="84" width="376" height="12" fill="#1a56db"/>
+  <text x="416" y="87" font-size="12" font-weight="700" fill="#fff">TCP 标定</text>
 
-          <!-- Buttons -->
-          <rect x="470" y="106" width="94" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
-          <text x="517" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">添加位姿</text>
+  <!-- Robot selector row -->
+  <text x="416" y="119" font-size="11" fill="#334155">机器人：</text>
+  <rect x="462" y="105" width="204" height="22" rx="3" fill="#fff" stroke="#94a3b8"/>
+  <text x="470" y="120" font-size="11" fill="#0f172a">KUKA_KR210</text>
+  <rect x="672" y="105" width="96" height="22" rx="4" fill="#eff4ff" stroke="#1a56db"/>
+  <text x="720" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a56db">读取法兰位姿</text>
 
-          <rect x="572" y="106" width="94" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
-          <text x="619" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">清除</text>
+  <!-- Table toolbar -->
+  <rect x="416" y="135" width="46" height="21" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="439" y="149" text-anchor="middle" font-size="10.5" fill="#1e293b">添加</text>
+  <rect x="466" y="135" width="46" height="21" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="489" y="149" text-anchor="middle" font-size="10.5" fill="#1e293b">编辑</text>
+  <rect x="516" y="135" width="46" height="21" rx="3" fill="#eff4ff" stroke="#1a56db"/>
+  <text x="539" y="149" text-anchor="middle" font-size="10.5" fill="#1a56db">粘贴</text>
+  <rect x="566" y="135" width="46" height="21" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="589" y="149" text-anchor="middle" font-size="10.5" fill="#1e293b">删除</text>
+  <rect x="616" y="135" width="46" height="21" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="639" y="149" text-anchor="middle" font-size="10.5" fill="#1e293b">清除</text>
 
-          <rect x="674" y="106" width="94" height="24" rx="4" fill="#157347" stroke="#0f5c38"/>
-          <text x="721" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">计算 TCP</text>
+  <!-- Compact table -->
+  <rect x="416" y="162" width="352" height="90" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="416" y="162" width="352" height="20" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="444" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">X(mm)</text>
+  <text x="498" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Y(mm)</text>
+  <text x="552" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Z(mm)</text>
+  <text x="606" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">RX(°)</text>
+  <text x="660" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">RY(°)</text>
+  <text x="714" y="176" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">RZ(°)</text>
+  <line x1="416" y1="205" x2="768" y2="205" stroke="#e2e8f0"/>
+  <line x1="416" y1="228" x2="768" y2="228" stroke="#e2e8f0"/>
+  <rect x="417" y="183" width="350" height="21" fill="#eff6ff"/>
+  <text x="592" y="197" text-anchor="middle" font-size="9.5" fill="#1e3a8a">位姿 1　（紧凑只读表格，支持双击行编辑 / Ctrl+V 粘贴）</text>
+  <text x="592" y="220" text-anchor="middle" font-size="9.5" fill="#64748b">位姿 2 …</text>
+  <text x="592" y="243" text-anchor="middle" font-size="9.5" fill="#64748b">位姿 3 …（超出 6～7 行自动滚动）</text>
 
-          <!-- Pose 1 group -->
-          <rect x="470" y="140" width="298" height="156" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
-          <text x="480" y="157" font-size="11.5" font-weight="700" fill="#111827">法兰位姿 1</text>
+  <!-- Compute button -->
+  <rect x="416" y="259" width="352" height="24" rx="4" fill="#157347" stroke="#0f5c38"/>
+  <text x="592" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">计算 TCP</text>
 
-          <rect x="480" y="164" width="135" height="20" rx="3" fill="#fff" stroke="#cbd5e1"/>
-          <text x="547" y="178" text-anchor="middle" font-size="11" fill="#334155">复制</text>
-          <rect x="623" y="164" width="135" height="20" rx="3" fill="#eff4ff" stroke="#1a56db"/>
-          <text x="690" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="#1a56db">粘贴</text>
+  <!-- Result textbox -->
+  <text x="416" y="299" font-size="10.5" font-weight="700" fill="#111827">结果：</text>
+  <rect x="416" y="304" width="352" height="42" rx="3" fill="#fff" stroke="#94a3b8"/>
+  <text x="424" y="320" font-size="9.5" font-family="Consolas, monospace" fill="#334155">法兰坐标系中的 TCP：X 0.012345 m, Y -0.045678 m, Z 0.235100 m</text>
+  <text x="424" y="336" font-size="9.5" fill="#157347">结果已复制到剪贴板。</text>
 
-          <text x="480" y="203" font-size="11" fill="#334155">格式:</text>
-          <rect x="518" y="190" width="240" height="20" rx="3" fill="#fff" stroke="#94a3b8"/>
-          <text x="526" y="204" font-size="11" fill="#111827">库卡 ABC</text>
-          <text x="748" y="204" text-anchor="end" font-size="10" fill="#64748b">▼</text>
+  <!-- Connector from menu to panel -->
+  <path d="M356,114 L392,114 L392,88 L404,88" fill="none" stroke="#1a56db" stroke-width="1.8" stroke-dasharray="4,3"/>
 
-          <text x="480" y="227" font-size="11" fill="#334155">参考坐标系：</text>
-          <rect x="550" y="214" width="182" height="20" rx="3" fill="#fff" stroke="#cbd5e1"/>
-          <text x="558" y="228" font-size="11" fill="#111827">世界</text>
-          <text x="722" y="228" text-anchor="end" font-size="10" fill="#64748b">▼</text>
-          <rect x="736" y="214" width="22" height="20" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
-          <text x="747" y="228" text-anchor="middle" font-size="11.5" fill="#334155">+</text>
+  <!-- Status bar -->
+  <rect x="8" y="362" width="784" height="30" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="20" y="381" font-size="11.5" fill="#475569">就绪</text>
+  <rect x="614" y="367" width="166" height="20" rx="3" fill="#fff8eb" stroke="#c27803"/>
+  <text x="697" y="381" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5b00">全局单位设置（mm / m、°）</text>
 
-          <!-- Input fields (compact 2-col preview) -->
-          <text x="484" y="253" font-size="11" font-weight="600" fill="#334155">X</text>
-          <rect x="500" y="240" width="114" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/>
-          <text x="557" y="253" text-anchor="middle" font-size="10.5" fill="#475569">mm / m</text>
-
-          <text x="626" y="253" font-size="11" font-weight="600" fill="#334155">A</text>
-          <rect x="642" y="240" width="116" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/>
-          <text x="700" y="253" text-anchor="middle" font-size="10.5" fill="#475569">° / rad</text>
-
-          <text x="484" y="275" font-size="11" font-weight="600" fill="#334155">Y</text>
-          <rect x="500" y="262" width="114" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/>
-          <text x="626" y="275" font-size="11" font-weight="600" fill="#334155">B</text>
-          <rect x="642" y="262" width="116" height="19" rx="3" fill="#fff" stroke="#cbd5e1"/>
-
-          <text x="484" y="291" font-size="10.5" fill="#64748b">Z / C 项依次排列（实际界面为单列竖排）</text>
-
-          <!-- Pose 2-3 -->
-          <rect x="470" y="304" width="298" height="28" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
-          <text x="480" y="322" font-size="11.5" font-weight="600" fill="#475569">法兰位姿 2、法兰位姿 3 …（向下滚动）</text>
-
-          <!-- Status bar -->
-          <rect x="8" y="352" width="784" height="30" fill="#f1f5f9" stroke="#cbd5e1"/>
-          <text x="20" y="371" font-size="11.5" fill="#475569">就绪</text>
-          <rect x="614" y="357" width="166" height="20" rx="3" fill="#fff8eb" stroke="#c27803"/>
-          <text x="697" y="371" text-anchor="middle" font-size="11" font-weight="600" fill="#9a5b00">全局单位设置（长度 / 角度）</text>
-
-          <!-- Number tags -->
-          <circle cx="278" cy="141" r="10" fill="#b42318" stroke="#fff" stroke-width="1.5"/>
-          <text x="278" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
-          <circle cx="517" cy="99" r="10" fill="#b42318" stroke="#fff" stroke-width="1.5"/>
-          <text x="517" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
-          <circle cx="760" cy="190" r="10" fill="#b42318" stroke="#fff" stroke-width="1.5"/>
-          <text x="760" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
-          <circle cx="721" cy="99" r="10" fill="#157347" stroke="#fff" stroke-width="1.5"/>
-          <text x="721" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
-        </svg>
+  <!-- Number tags -->
+  <circle cx="356" cy="103" r="9.5" fill="#b42318" stroke="#fff" stroke-width="1.5"/>
+  <text x="356" y="107" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">1</text>
+  <circle cx="768" cy="105" r="9.5" fill="#b42318" stroke="#fff" stroke-width="1.5"/>
+  <text x="768" y="109" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">2</text>
+  <circle cx="678" cy="145" r="9.5" fill="#b42318" stroke="#fff" stroke-width="1.5"/>
+  <text x="678" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">3</text>
+  <circle cx="768" cy="271" r="9.5" fill="#157347" stroke="#fff" stroke-width="1.5"/>
+  <text x="768" y="275" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">4</text>
+</svg>

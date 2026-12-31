@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单轴旋转变位机轴线与法兰端面标定原理示意图">
+  <defs>
+    <marker id="posArrB" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#1a56db"/>
+    </marker>
+    <marker id="posArrR" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#b42318"/>
+    </marker>
+    <marker id="posArrG" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#157347"/>
+    </marker>
+    <marker id="posArrO" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 9 3, 0 6" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="285" rx="6" fill="#f8fafd"/>
+
+  <!-- Ground / Base block -->
+  <rect x="260" y="238" width="160" height="22" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="1.6"/>
+  <!-- Shaft -->
+  <rect x="316" y="198" width="48" height="40" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
+  <!-- Flange disc (ellipse) -->
+  <ellipse cx="340" cy="198" rx="112" ry="30" fill="#bfdbfe" stroke="#1a56db" stroke-width="1.8"/>
+  <ellipse cx="340" cy="190" rx="112" ry="30" fill="#dbeafe" stroke="#1a56db" stroke-width="1.8"/>
+
+  <!-- Marker pin mounted off-center, rising to marker circle height -->
+  <rect x="424" y="136" width="8" height="44" fill="#64748b" stroke="#334155" stroke-width="1.2"/>
+  <circle cx="428" cy="134" r="5" fill="#b45309" stroke="#fff" stroke-width="1.5"/>
+
+  <!-- Fitted marker circle plane (at height y=134) -->
+  <ellipse cx="340" cy="134" rx="108" ry="27" fill="none" stroke="#1a56db" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Sample points around the circle -->
+  <circle cx="242" cy="144" r="5.5" fill="#b45309" stroke="#fff" stroke-width="1.6"/>
+  <text x="206" y="149" font-size="11.5" font-weight="700" fill="#9a5b00">p<tspan font-size="72%" dy="2.5">1</tspan><tspan dy="-2.5">, θ</tspan><tspan font-size="72%" dy="2.5">1</tspan></text>
+
+  <circle cx="312" cy="109" r="5.5" fill="#b45309" stroke="#fff" stroke-width="1.6"/>
+  <text x="280" y="100" font-size="11.5" font-weight="700" fill="#9a5b00">p<tspan font-size="72%" dy="2.5">2</tspan><tspan dy="-2.5">, θ</tspan><tspan font-size="72%" dy="2.5">2</tspan></text>
+
+  <circle cx="428" cy="119" r="5.5" fill="#b45309" stroke="#fff" stroke-width="1.6"/>
+  <text x="454" y="114" font-size="11.5" font-weight="700" fill="#9a5b00">p<tspan font-size="72%" dy="2.5">3</tspan><tspan dy="-2.5">, θ</tspan><tspan font-size="72%" dy="2.5">3</tspan></text>
+
+  <circle cx="378" cy="159" r="5.5" fill="#b45309" stroke="#fff" stroke-width="1.6"/>
+  <text x="380" y="177" font-size="11.5" font-weight="700" fill="#9a5b00" paint-order="stroke" stroke="#dbeafe" stroke-width="3">p<tspan font-size="72%" dy="2.5">4</tspan><tspan dy="-2.5">, θ</tspan><tspan font-size="72%" dy="2.5">4</tspan></text>
+
+  <!-- Rotation Axis a_hat pointing UP (right-hand rule) -->
+  <line x1="340" y1="226" x2="340" y2="38" stroke="#b42318" stroke-width="2.6" marker-end="url(#posArrR)"/>
+  <text x="358" y="45" font-size="13" font-weight="700" fill="#b42318">正方向旋转轴 â</text>
+  <!-- Right-hand rotation arc around axis -->
+  <path d="M312,68 A28,9 0 1,1 368,68" fill="none" stroke="#b42318" stroke-width="1.8" marker-end="url(#posArrR)"/>
+  <text x="278" y="72" font-size="11.5" font-weight="700" fill="#b42318">+θ</text>
+
+  <!-- Circle center c -->
+  <circle cx="340" cy="134" r="5.5" fill="#1a56db" stroke="#fff" stroke-width="1.6"/>
+  <text x="322" y="142" text-anchor="end" font-size="12" font-weight="700" fill="#1a56db">圆心 c</text>
+
+  <!-- Radius line -->
+  <line x1="340" y1="134" x2="424" y2="134" stroke="#1a56db" stroke-width="1.6" marker-end="url(#posArrB)"/>
+  <text x="386" y="129" font-size="11.5" font-weight="700" fill="#1a56db">r</text>
+
+  <!-- Flange face point p_face and projected origin O -->
+  <circle cx="268" cy="196" r="5.5" fill="#157347" stroke="#fff" stroke-width="1.6"/>
+  <line x1="268" y1="196" x2="334" y2="191" stroke="#157347" stroke-width="1.7" stroke-dasharray="4,3" marker-end="url(#posArrG)"/>
+  <text x="210" y="202" text-anchor="end" font-size="12" font-weight="700" fill="#157347">法兰端面点 p<tspan font-size="72%" dy="2.5">face</tspan></text>
+  <line x1="216" y1="198" x2="261" y2="196" stroke="#157347" stroke-width="1.2"/>
+
+  <circle cx="340" cy="190" r="6" fill="#157347" stroke="#fff" stroke-width="1.8"/>
+  <text x="184" y="232" font-size="12" font-weight="700" fill="#157347">端面中心 O</text>
+  <line x1="256" y1="226" x2="334" y2="193" stroke="#157347" stroke-width="1.2"/>
+
+  <!-- Right side explanation card -->
+  <rect x="534" y="28" width="242" height="228" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="655" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="#111827">一次标定同时确定</text>
+  <line x1="552" y1="68" x2="758" y2="68" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="554" y="96" font-size="12.5" font-weight="700" fill="#1a56db">① 轴线与圆心 (c, r)</text>
+  <text x="554" y="116" font-size="11.5" fill="#475569">由偏心标记点拟合空间圆求得</text>
+  <text x="554" y="148" font-size="12.5" font-weight="700" fill="#b42318">② 旋转正方向 â</text>
+  <text x="554" y="168" font-size="11.5" fill="#475569">结合记录的关节角 θ 确定符号</text>
+  <text x="554" y="200" font-size="12.5" font-weight="700" fill="#157347">③ 法兰端面中心 O</text>
+  <text x="554" y="220" font-size="11.5" fill="#475569">将圆心 c 沿轴线投影至端面</text>
+  <text x="554" y="242" font-size="11.5" fill="#64748b">可一键应用到变位机节点</text>
+</svg>

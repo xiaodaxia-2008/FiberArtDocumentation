@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="质心对齐与 SVD 刚体配准求解流程示意图">
+  <defs>
+    <marker id="svdArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+    </marker>
+    <marker id="svdArrO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="185" rx="6" fill="#f8fafd"/>
+
+  <!-- Step 1: Center 3D boxes -->
+  <rect x="18" y="20" width="174" height="145" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="105" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a56db">1. 去质心</text>
+  <!-- Box W (blue, solid) -->
+  <g transform="translate(46,78)">
+    <polygon points="0,42 40,42 40,16 0,16" fill="#bfdbfe" fill-opacity="0.7" stroke="#1a56db" stroke-width="1.3"/>
+    <polygon points="40,42 54,30 54,4 40,16" fill="#93c5fd" fill-opacity="0.7" stroke="#1a56db" stroke-width="1.3"/>
+    <polygon points="0,16 40,16 54,4 14,4" fill="#dbeafe" fill-opacity="0.8" stroke="#1a56db" stroke-width="1.3"/>
+    <circle cx="27" cy="23" r="3.5" fill="#1a56db"/>
+  </g>
+  <!-- Box B (green, dashed wireframe offset & tilted) -->
+  <g transform="translate(132,96) rotate(-14)">
+    <polygon points="-20,16 20,16 20,-10 -20,-10" fill="none" stroke="#157347" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <polygon points="20,16 32,6 32,-20 20,-10" fill="none" stroke="#157347" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <polygon points="-20,-10 20,-10 32,-20 -8,-20" fill="none" stroke="#157347" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <circle cx="6" cy="-2" r="3.5" fill="#157347"/>
+  </g>
+  <text x="105" y="149" text-anchor="middle" font-size="11.5" fill="#526071">分别计算两组点质心</text>
+
+  <line x1="196" y1="92" x2="216" y2="92" stroke="#64748b" stroke-width="2" marker-end="url(#svdArr)"/>
+
+  <!-- Step 2: Covariance & SVD -->
+  <rect x="220" y="20" width="174" height="145" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="307" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a56db">2. 协方差与 SVD</text>
+  <rect x="236" y="64" width="142" height="28" rx="5" fill="#eff4ff" stroke="#93b4f5"/>
+  <text x="307" y="82" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#1e3a8a">H = Σ q<tspan font-size="72%" dy="2.5">w</tspan><tspan dy="-2.5">&#160;· q</tspan><tspan font-size="72%" dy="2.5">b</tspan><tspan font-size="72%" dy="-6.5">T</tspan></text>
+  <rect x="236" y="100" width="142" height="28" rx="5" fill="#eff4ff" stroke="#93b4f5"/>
+  <text x="307" y="118" text-anchor="middle" font-size="12" font-family="Consolas, monospace" fill="#1e3a8a">H = U · Σ · V<tspan font-size="72%" dy="-4">T</tspan></text>
+  <text x="307" y="149" text-anchor="middle" font-size="11.5" fill="#526071">检验是否共线（秩检查）</text>
+
+  <line x1="398" y1="92" x2="418" y2="92" stroke="#64748b" stroke-width="2" marker-end="url(#svdArr)"/>
+
+  <!-- Step 3: Optimal Rotation -->
+  <rect x="422" y="20" width="174" height="145" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="509" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a56db">3. 求解旋转 R</text>
+  <g transform="translate(509,94)">
+    <circle cx="0" cy="0" r="37" fill="none" stroke="#93b4f5" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <path d="M-24,-28 A37,37 0 0,1 26,-26" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#svdArrO)"/>
+    <text x="0" y="5" text-anchor="middle" font-size="12.5" font-family="Consolas, monospace" font-weight="700" fill="#111827">R = V·U<tspan font-size="72%" dy="-4">T</tspan></text>
+  </g>
+  <text x="509" y="149" text-anchor="middle" font-size="11.5" fill="#526071">det(R)&lt;0 时翻转末列防镜像</text>
+
+  <line x1="600" y1="92" x2="620" y2="92" stroke="#64748b" stroke-width="2" marker-end="url(#svdArr)"/>
+
+  <!-- Step 4: Translation -->
+  <rect x="624" y="20" width="158" height="145" rx="8" fill="#eef8f3" stroke="#157347" stroke-width="1.4"/>
+  <text x="703" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="#157347">4. 求解平移 t</text>
+  <rect x="638" y="72" width="130" height="44" rx="6" fill="#ffffff" stroke="#86efac"/>
+  <text x="703" y="90" text-anchor="middle" font-size="12" font-family="Consolas, monospace" font-weight="700" fill="#14532d">t = p̄<tspan font-size="72%" dy="2.5">b</tspan><tspan dy="-2.5">&#160;- R·p̄</tspan><tspan font-size="72%" dy="2.5">w</tspan></text>
+  <text x="703" y="108" text-anchor="middle" font-size="11" fill="#166534">输出 T = (R, t)</text>
+  <text x="703" y="149" text-anchor="middle" font-size="11.5" fill="#14532d">自动复制 7 元素 JSON</text>
+</svg>

@@ -48,7 +48,7 @@ After manual edits, check for short, broken, or overlapping tows, valid steering
 
 Prepare the robot, tool, track, positioner, and workpiece in the scene. Verify parent-child transforms, base frames, flange frames, TCP, and collision geometry. The 0.21.x releases provide URDF generator panels for positioners, tracks, and tools, as well as general model and URDF export.
 
-Use **Workpiece Pose Calibration** for workpiece registration and **TCP Calibration** for tool-center-point calibration. See [Poses and Calibration](/en/advanced/pose_calibration/) for pose formats, clipboard transfer, and calibration results.
+Use **TCP Calibration**, **Positioner Calibration**, and **Workpiece Pose Calibration** as needed for tool, positioner, and workpiece calibration. See [Poses and Calibration](/en/advanced/pose_calibration/) for pose formats, clipboard transfer, and links to the detailed calibration guides.
 
 ## 5. Simulate and Export
 

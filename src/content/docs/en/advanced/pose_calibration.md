@@ -20,21 +20,10 @@ Euler angles, robot-specific formats, and axis-angle values use degrees. Quatern
 
 The default pose format is `EulerIntrinsicXYZ`. To use one representation consistently, set `GUI/DefaultPoseFormat` in the global parameters to one of the format names listed above. Workpiece pose calibration uses this setting when displaying its rotation result. An unset or invalid value falls back to `EulerIntrinsicXYZ`.
 
-## Workpiece Pose Calibration
+## Calibration Tools
 
-Open the **Workpiece Pose Calibration** panel and enter the same feature points in two tables: one in the workpiece frame and one in the base frame.
+FiberArt provides three calibration tools under **Functions → Calibration**. For detailed mathematical principles, sampling requirements, step-by-step instructions, and troubleshooting, refer to the following technical sharing articles (currently in Chinese):
 
-1. The two tables must contain the same number of points.
-2. At least three point pairs are required.
-3. Use **Add** to add rows, **Remove** to delete selected rows, **Clear** to reset a table, or paste point coordinates from the clipboard.
-4. Click **Compute** to calculate the workpiece pose relative to the base frame.
-
-The result contains X, Y, Z translation and rotation components in the configured default pose format. It is also copied to the clipboard as JSON. Quaternion output uses `I, J, K, W`; other formats output three rotation components.
-
-:::caution[Note]
-Make sure corresponding points in the two tables are entered in the same order, and use meters for point coordinates.
-:::
-
-## TCP Calibration
-
-Open the **TCP Calibration** panel and enter at least three different flange poses. Each pose can use any of the formats described above. Click **Compute TCP** to calculate the TCP position in the flange frame. The panel displays X, Y, Z and copies the result JSON to the clipboard.
+- [TCP Calibration Principle & FiberArt Usage Guide (中文)](/blog/posts/fiberart-tcp-calibration/): Pivot calibration for tool-center-point translation in the flange frame, with one-click world-frame flange pose reading and a modal pose editor table.
+- [Positioner Calibration Principle & FiberArt Usage Guide (中文)](/blog/posts/fiberart-positioner-axis-calibration/): 3D circle fitting and flange-face projection for single-axis rotary positioners (rotation axis, positive direction, and flange face center), with one-click sampling and apply-to-positioner support.
+- [Workpiece Pose Calibration Principle & FiberArt Usage Guide (中文)](/blog/posts/fiberart-workpiece-calibration/): SVD rigid registration (Kabsch algorithm) for workpiece frame calibration, with global length unit conversion and one-click TCP world position reading.

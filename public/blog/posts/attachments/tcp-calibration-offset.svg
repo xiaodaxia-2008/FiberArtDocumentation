@@ -41,7 +41,7 @@
           <!-- Offset vector -->
           <line x1="220" y1="112" x2="564" y2="141" stroke="#b45309" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrO)"/>
           <rect x="336" y="168" width="166" height="30" rx="5" fill="#fff8eb" stroke="#d97706" stroke-width="1.2"/>
-          <text x="419" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5b00">待求偏移：p_tcp = (X, Y, Z)</text>
+          <text x="419" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a5b00">待求偏移：p<tspan font-size="72%" dy="2.5">tcp</tspan><tspan dy="-2.5">&#160;= (X, Y, Z)</tspan></text>
 
           <!-- Right caption box -->
           <rect x="632" y="34" width="144" height="106" rx="6" fill="#fff" stroke="#cbd5e1"/>

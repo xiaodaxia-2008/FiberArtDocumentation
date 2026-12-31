@@ -12,6 +12,26 @@ template: splash
   </header>
 
   <div class="fa-blog-grid">
+    <a class="fa-blog-card" href="/blog/posts/fiberart-positioner-axis-calibration/">
+      <div class="fa-blog-meta">
+        <span>2026-12-31</span>
+        <span class="fa-tag">变位机标定</span>
+        <span class="fa-tag">操作指南</span>
+      </div>
+      <h2>变位机标定原理与 FiberArt 操作说明</h2>
+      <p>介绍单轴旋转变位机的旋转轴线、正方向与法兰端面中心标定原理（空间圆拟合），以及 FiberArt 中的一键读取与应用步骤。</p>
+      <span class="fa-card-link">阅读全文 <b aria-hidden="true">→</b></span>
+    </a>
+    <a class="fa-blog-card" href="/blog/posts/fiberart-workpiece-calibration/">
+      <div class="fa-blog-meta">
+        <span>2026-12-30</span>
+        <span class="fa-tag">工件标定</span>
+        <span class="fa-tag">操作指南</span>
+      </div>
+      <h2>工件位姿标定原理与 FiberArt 操作说明</h2>
+      <p>介绍基于 SVD 刚体配准（Kabsch 算法）的工件坐标系标定原理、特征点分布要求及 FiberArt 中的具体操作步骤。</p>
+      <span class="fa-card-link">阅读全文 <b aria-hidden="true">→</b></span>
+    </a>
     <a class="fa-blog-card" href="/blog/posts/fiberart-tcp-calibration/">
       <div class="fa-blog-meta">
         <span>2026-12-30</span>

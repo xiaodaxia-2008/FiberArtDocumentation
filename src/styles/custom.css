@@ -418,3 +418,7 @@ figcaption { margin-top: .55rem; color: var(--fa-muted); text-align: center; fon
   .fa-bottom-cta { flex-direction: column; align-items: flex-start; }
   .fa-footer-cols { grid-template-columns: 1fr; gap: 1.25rem; }
 }
+
+.sl-markdown-content figure:not(.frame):not(.not-content) { margin: 1.25rem 0; text-align: center; }
+.sl-markdown-content figure:not(.frame):not(.not-content) img { display: block; margin: 0 auto; }
+.sl-markdown-content figure:not(.frame):not(.not-content) figcaption { margin-top: .5rem; font-size: .88rem; color: var(--fa-muted); text-align: center; }
